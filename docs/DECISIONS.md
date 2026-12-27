@@ -1018,3 +1018,8 @@ The propeller's turning angle is followed from the engine speed the flight model
 - **Dr.I gun posts** used to end part-way down the board. With the board cut they would hang in front of the pedals, so they end at their cross bar, which now runs from wall to wall.
 - The board closing the footwell ahead takes its height from the fuselage, so it stays inside on every aircraft.
 - Sizes and places are estimates, for looks only; no effect on flight or hit boxes, and the room server needs no update.
+
+## D90. The Camel's upper wing 25 % deeper in the cockpit view
+- **Product owner:** the narrowed wing of D86 looked too slim from the seat, so it is drawn 25 % deeper front to back: 0.625 of the true chord instead of 0.5 (`upperWingChord`, `upperWingRear`). The front edge stays in place and the wing grows towards the pilot. Its thickness and the size of the slots are unchanged.
+- **The slots stay in the middle of the drawn wing,** so they move back 9 cm, in the outside views too (D87).
+- Drawing only: the flight model, hit boxes and room server are unchanged.
