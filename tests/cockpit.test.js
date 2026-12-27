@@ -122,7 +122,7 @@ describe('cockpits', () => {
 describe('SPAD upper wing in the cockpit view', () => {
   // The lowest angle above the pilot's line of sight at which the centre of the upper wing is seen.
   const lowestAngle = (ac, model) => {
-    const wing = model.upperWing ?? model.group.children.find((o) => o.isMesh && o.userData.part === 'wing');
+    const wing = model.showInCockpit.find((o) => o.userData.part === 'cockpitWing') ?? model.upperWing ?? model.group.children.find((o) => o.isMesh && o.userData.part === 'wing');
     model.group.updateMatrixWorld(true);
     const eye = eyePosition(ac);
     const v = new Vector3();
@@ -185,8 +185,8 @@ describe('SPAD upper wing in the cockpit view', () => {
     expect(hiddenStruts).toHaveLength(12);
   });
 
-  it('only the SPAD narrows its wing', () => {
-    for (const ac of ALL_AIRCRAFT) if (ac.id !== 'spad13') expect(COCKPITS[ac.id].upperWingChord ?? 1).toBe(1);
+  it('only the SPAD and the Camel narrow their wing', () => {
+    for (const ac of ALL_AIRCRAFT) if (!['spad13', 'camel'].includes(ac.id)) expect(COCKPITS[ac.id].upperWingChord ?? 1).toBe(1);
   });
 });
 

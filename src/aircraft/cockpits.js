@@ -28,11 +28,15 @@
 // upperWingChord, upperWingRear: in the cockpit view only, the upper wing is drawn narrower front to
 //   back, to hide less of the view. Shares of its true chord: how deep it is drawn, and how far ahead of
 //   the true trailing edge its rear edge stands. Optional; the full wing when absent.
+// upperWingThickness: its thickness there, a share of the true one. upperWingSlots: two openings through
+//   it there, one each side: centred z out, `length` front to back and `width` across.
 
 export const COCKPITS = {
   camel: {
     // A narrow padded rim that also runs across the front, arching over the panel under the hump's lip (product owner).
     opening: { back: -1.08, front: -0.16, halfWidth: 0.25, rimY: 0.42, rimFrontY: 0.47, rimRadius: 0.018, frontArch: 0.53 },
+    // Product owner: the upper wing half as deep and half as thick, with two slots above the guns, a third as wide as long.
+    upperWingChord: 0.5, upperWingRear: 0.5, upperWingThickness: 0.5, upperWingSlots: { length: 0.51, width: 0.17, z: 0.13 },
     floorY: -0.2,
     decking: { to: 1.45, halfWidth: 0.45, hump: { height: 0.07, halfWidth: 0.22, fade: [0.3, 0.7] } }, // the hump over the breeches, dying away ahead
     // of them so the barrels lie on the nose, as on the SPAD (product owner)

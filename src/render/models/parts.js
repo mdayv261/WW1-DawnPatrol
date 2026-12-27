@@ -113,6 +113,16 @@ const TIPS = {
   square: [[1, 0.9], [0.97, 1]],
 };
 
+// A wing's section, [x, y] points round it: leading edge, upper surface, trailing edge, underside.
+export const wingSection = (mid, cy, ch, t) => [
+  [mid + ch * 0.5, cy],
+  [mid + ch * 0.25, cy + t * 0.5],
+  [mid - ch * 0.25, cy + t * 0.35],
+  [mid - ch * 0.5, cy],
+  [mid - ch * 0.25, cy - t * 0.3],
+  [mid + ch * 0.25, cy - t * 0.45],
+];
+
 // A wing centred on the aircraft: span, chord and thickness in metres, centred
 // at (x, y) (mid-chord at the root), with dihedral (radians) and a rounded or
 // square tip. `colors` colours the six faces round the section: the first three the upper
@@ -153,15 +163,7 @@ export function wing({ span, chord, thickness = 0.07, dihedral = 0, tip = 'round
     const ch = full * (1 - cut); // chord left after the cut
     const mid = x + (full * cut) / 2; // the leading edge stays put
     const cy = y + Math.abs(z) * Math.tan(dihedral);
-    const t = thickness;
-    return [
-      [mid + ch * 0.5, cy, z], // leading edge
-      [mid + ch * 0.25, cy + t * 0.5, z],
-      [mid - ch * 0.25, cy + t * 0.35, z],
-      [mid - ch * 0.5, cy, z], // trailing edge
-      [mid - ch * 0.25, cy - t * 0.3, z],
-      [mid + ch * 0.25, cy - t * 0.45, z],
-    ];
+    return wingSection(mid, cy, ch, thickness).map(([px, py]) => [px, py, z]);
   };
   const lofts = panels.map((stations) => loft(stations.map(ring), { colors, faceColors: true }));
   const mesh = new Mesh(lofts.length > 1 ? mergeGeometries(lofts) : lofts[0], material);

@@ -28,14 +28,14 @@ export function createAircraftMesh(ac) {
 }
 
 // In the cockpit view, draw the upper wing narrower front to back where the cockpit says so (COCKPITS:
-// upperWingChord, upperWingRear); full size otherwise. Only the drawing changes; the flight model and
+// upperWingChord, upperWingRear, upperWingThickness); full size otherwise. Only the drawing changes; the flight model and
 // hit boxes do not.
 export function narrowUpperWing(model, inCockpit) {
   const w = model.upperWing;
   if (!w) return;
-  const { scale, shift } = inCockpit ? w.userData.cockpitWing : { scale: 1, shift: 0 };
-  w.scale.x = scale;
-  w.position.x = shift;
+  const { scale, shift, scaleY, shiftY } = inCockpit ? w.userData.cockpitWing : { scale: 1, shift: 0, scaleY: 1, shiftY: 0 };
+  w.scale.set(scale, scaleY, 1);
+  w.position.set(shift, shiftY, 0);
 }
 
 // The Lewis gun's drum (the Nieuport 11) is off the gun while it is being changed.

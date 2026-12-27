@@ -6,14 +6,17 @@
 
 import { Group } from 'three';
 import * as P from './parts.js';
+import { COCKPITS } from '../../aircraft/cockpits.js';
 import * as M from './livery.js';
-import { cockpitSpan, anchors, wingPlan, wingY, strutBay, addSurfaces, tailskid } from './layout.js';
+import { slottedWing } from './slottedWing.js';
+import { cockpitSpan, cockpitStrutTwins, cockpitWing, anchors, wingPlan, wingY, strutBay, addSurfaces, tailskid } from './layout.js';
 
 const BROWN = 0x7a4b2c; // reddish-brown top surfaces and body (estimate, from a 1918 report on B.6290)
 const CREAM = 0xd8ccaa; // wing undersides
 const COWL = 0x2a2724; // cowling (estimate)
 const WOOD = 0x9a7b4f;
 const DARK = 0x222222;
+const NOSE_WIDER = 1.05; // the nose and cowling, side to side (owner's choice)
 
 export function createCamel(ac) {
   const v = ac.visual;
@@ -31,9 +34,9 @@ export function createCamel(ac) {
   const W = v.fuselageWidth;
   const stations = [
     // The nose broadens toward the engine (widened in Phase 6: it looked too narrow from the cockpit).
-    { x: 0.272 * L, w: W * 1.18, h: D * 1.0, y: 0.05 },
-    { x: 0.157 * L, w: W * 1.2, h: D * 1.05, y: 0.06 },
-    { x: 0.035 * L, w: W * 1.12, h: D, y: 0 },
+    { x: 0.272 * L, w: W * 1.18 * NOSE_WIDER, h: D * 1.0, y: 0.05 },
+    { x: 0.157 * L, w: W * 1.2 * NOSE_WIDER, h: D * 1.05, y: 0.06 },
+    { x: 0.035 * L, w: W * 1.12 * NOSE_WIDER, h: D, y: 0 },
     { x: -0.12 * L, w: W * 0.85, h: D * 0.85, y: -0.02 },
     { x: -0.3 * L, w: W * 0.55, h: D * 0.55, y: -0.02 },
     { x: -0.49 * L, w: W * 0.3, h: D * 0.32, y: 0 },
@@ -41,7 +44,9 @@ export function createCamel(ac) {
   ];
   group.add(P.fuselageSplit(stations, cockpitSpan(ac), body, 10));
   // The cowling, then the parts the cockpit view hides (the cockpit draws its own hump and guns).
-  group.add(P.cylinderX(v.cowlingDiameter / 2, v.cowlingDiameter / 2 * 0.98, 0.5, P.lambert(COWL), a.noseX - 0.25, 0.05));
+  const cowling = P.cylinderX(v.cowlingDiameter / 2, v.cowlingDiameter / 2 * 0.98, 0.5, P.lambert(COWL), a.noseX - 0.25, 0.05);
+  cowling.scale.z = NOSE_WIDER;
+  group.add(cowling);
   group.add(P.nose(P.box(0.9, 0.17, 0.4, body, 0.2 * L, D / 2 + 0.03, 0))); // the hump
   for (const s of [-1, 1]) group.add(P.nose(P.box(0.7, 0.05, 0.05, dark, 0.27 * L + 0.2, ac.guns.muzzleY, s * ac.guns.muzzleZ))); // gun barrels, where the guns' data puts them
   group.add(P.nose(P.box(0.5, 0.02, 0.36, dark, -0.02 * L, D / 2 - 0.005, 0))); // cockpit opening
@@ -50,15 +55,30 @@ export function createCamel(ac) {
   const [upper, lower] = wingPlan(ac);
   const controls = { ailerons: [], elevators: [], rudder: null };
   const AILERON = { from: 0.5, to: 0.97, depth: 0.27 }; // the Camel had ailerons on both wings (S37); sizes are estimates
+  const THICKNESS = 0.08;
+  // The upper wing's ailerons are in their own group, so the cockpit view can narrow them with the wing.
+  const upperWing = new Group();
+  group.add(upperWing);
+  const drawn = cockpitWing(upper, COCKPITS.camel);
+  upperWing.userData.cockpitWing = drawn;
   for (const w of [upper, lower]) {
-    group.add(P.wing({ ...w, thickness: 0.08, tip: 'square', colors: wingColours, material: wingMat, cuts: [AILERON] }));
-    addSurfaces(group, controls.ailerons, w, AILERON, 0.08, wingColours, wingMat, 'aileron');
+    const whole = P.wing({ ...w, thickness: THICKNESS, tip: 'square', colors: wingColours, material: wingMat, cuts: [AILERON] });
+    group.add(w === upper ? P.nose(whole) : whole); // the cockpit view has its own upper wing, below
+    addSurfaces(w === upper ? upperWing : group, controls.ailerons, w, AILERON, THICKNESS, wingColours, wingMat, 'aileron');
   }
-  for (const m of strutBay(upper, lower, 0.52 * (upper.span / 2), wood, { chordwise: 0.1, thin: 0.05 })) group.add(m);
+  group.add(slottedWing(
+    { ...upper, x: upper.x * drawn.scale + drawn.shift, chord: upper.chord * drawn.scale },
+    THICKNESS * drawn.scaleY, COCKPITS.camel.upperWingSlots,
+    { cuts: [AILERON], tip: 'square', colors: wingColours, edge: WOOD, material: wingMat },
+  ));
+  const struts = strutBay(upper, lower, 0.52 * (upper.span / 2), wood, { chordwise: 0.1, thin: 0.05 });
   for (const s of [-1, 1]) { // cabane struts from the fuselage to the upper wing
-    group.add(P.strut([upper.x + 0.35, D / 2 - 0.05, s * 0.18], [upper.x + 0.3, wingY(upper, 0.6) - 0.05, s * 0.6], 0.06, 0.035, wood));
-    group.add(P.strut([upper.x - 0.3, D / 2 - 0.05, s * 0.16], [upper.x - 0.3, wingY(upper, 0.6) - 0.05, s * 0.5], 0.06, 0.035, wood));
+    struts.push(P.strut([upper.x + 0.35, D / 2 - 0.05, s * 0.18], [upper.x + 0.3, wingY(upper, 0.6) - 0.05, s * 0.6], 0.06, 0.035, wood));
+    struts.push(P.strut([upper.x - 0.3, D / 2 - 0.05, s * 0.16], [upper.x - 0.3, wingY(upper, 0.6) - 0.05, s * 0.5], 0.06, 0.035, wood));
   }
+  for (const m of struts) group.add(m);
+  // The cockpit view's struts reach into its narrower wing.
+  for (const m of cockpitStrutTwins(struts, upper, drawn, wood)) group.add(m);
 
   // Tail.
   const tailPlan = { x: -0.55 * L, y: 0.05, span: v.tailSpan, chord: v.tailChord, dihedral: 0 };
@@ -101,5 +121,5 @@ export function createCamel(ac) {
 
   const prop = P.propeller(ac.propeller.diameter, a.propX, P.lambert(0x6b4b2a), { hub: 0.14, chord: 0.17 });
   group.add(prop);
-  return { group, prop, controls, stations };
+  return { group, prop, controls, stations, upperWing };
 }

@@ -6,9 +6,15 @@ Read this at the start of every session.
 
 **Early War add-on (E1-E6): published 18 Oct 2026.**
 
+## Camel cockpit view: slim slotted wing, wider nose (D86), 27 Dec 2026
+
+**Done:** from the Camel's seat the upper wing is half as deep and half as thick, with an open slot above each gun; the nose is 5 % wider. **Left to do:** push to publish (needs the product owner's permission); the room server needs no update.
+
+**To test in the browser:** fly the Camel in the cockpit view, look ahead and up through the slots, and fire the guns.
+
 ## Tailskids and tail-down angles to the drawings (D85), 27 Dec 2026
 
-**Done:** the Camel, SPAD, Albatros, Fokker E.IV and Nieuport sit at the angles on their drawings, on skids of the drawn shape. Take-offs and landings pass the same limits as before. **Left to do:** deploy the room server (protocol version 6) first, then push. Each needs the product owner's permission.
+**Done:** the Camel, SPAD, Albatros, Fokker E.IV and Nieuport sit at the angles on their drawings, on skids of the drawn shape. Take-offs and landings pass the same limits as before. Published 27 Dec 2026 (room server at protocol version 6).
 
 **To test in the browser:** fly each aircraft from the ground. Raise the tail before pulling back on take-off, and land on the main wheels with the tail low.
 

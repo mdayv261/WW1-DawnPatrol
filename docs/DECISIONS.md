@@ -995,3 +995,9 @@ The propeller's turning angle is followed from the engine speed the flight model
 - **Not an exact fit.** The model's wheels stand further behind the nose, and in the Camel's case further ahead of the centre of gravity (0.46 m, drawn 0.22 m), than the drawings show. Moving them would change the balance on the ground, so they stay. The angle is exact; the Camel's and E.IV's skids are 5 to 7 % nearer the wheels than drawn, and the Albatros's is 0.18 m shorter because its wheels are that much higher.
 - **They now sit close to their stalling angle,** as the Dr.I does (D80). Pulling back early on take-off with the tail still down, or holding the full parked angle several metres up when landing, stalls the wing: the Nieuport and Camel can drop a wing. The test pilot now flies as tailskid pilots did: it raises the tail on the run, flies off above 1.05 x stall speed, and flares to no more than 12 degrees. All six pass the same limits, so the Dr.I's special lower bound is gone. The crash limits are unchanged.
 - **Protocol version 6,** for the reason in D80: room server first, then the push.
+
+## D86. The Camel's upper wing, slots and nose in the cockpit view
+- **Product owner's choice:** seen from the seat, the upper wing is half as deep front to back and half as thick, its front edge in place, with an open slot above each gun, a third as wide as it is long (0.51 x 0.17 m, `upperWingSlots` in `cockpits.js`).
+- **Both depth and thickness** are halved because the pilot looks along the wing at only about 7 degrees: through the full thickness the slots would show no sky.
+- **A separate wing for the cockpit view** (`slottedWing.js`); the outside view, flight model and hit boxes keep the true wing, as for the SPAD.
+- **The nose and cowling are 5 % wider** in both views. The hit boxes are unchanged. No change to the messages or the physics, so the room server needs no update.
