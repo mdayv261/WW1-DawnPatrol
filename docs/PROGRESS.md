@@ -14,7 +14,9 @@ Read this at the start of every session.
 
 **To test in the browser:** fly the Dr.I from the airfield. From outside, look at the tail and at how steeply it sits. Take off with and without auto-rudder. Land with a little power, and bring the stick fully back as it slows. In the cockpit, check the compass.
 
-**Known issue, there before this change:** on Medium and High quality the outside view shows only sky and clouds until the cockpit view has been shown once. The cockpit shadow map does not exist until then (`cockpitShadows` in `src/game/session.js`), and everything that receives shadows fails to draw. Seen in the built-in browser; not checked in others.
+**Then the blank outside view (D81):** on Medium and High quality the outside view, and the picture behind the menu, could show only sky and clouds until the cockpit view had been shown once. The cockpit shadow map is now drawn once at the start in any view. Frame render 2-3 ms, unchanged. **Left to do:** push to publish (needs the product owner's permission); the room server needs no update.
+
+**To test in the browser:** open the game with graphics on Medium or High. The airfield should show behind the menu, and the outside view should show the ground and aircraft straight away.
 
 ## Fokker E.IV wing no longer crosses the cockpit (D79), 27 Dec 2026
 

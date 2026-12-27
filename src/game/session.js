@@ -31,6 +31,7 @@ import { applyTimeOfDay, skyFor } from '../render/sky.js';
 import { skyEnvironment } from '../render/cockpit/environment.js';
 import { setEnvironment } from '../render/cockpit/materials.js';
 import { QUALITY_LEVELS } from '../render/quality.js';
+import { updateCockpitShadows } from '../render/cockpitShadows.js';
 import { createAutoRudder } from '../physics/assists.js';
 import { warnings, warningLines, warningSound } from './warnings.js';
 
@@ -67,7 +68,6 @@ export function createSession(ctx) {
     panel: null,
     sky: skyFor('day'), // the time of day's colours and sun
     env: null, // the sky picture the cockpit's metal and glass reflect
-    shadowSize: 0, // the sun's shadow map size in use (0 = no shadows)
     runner: null, // development: a scripted test pilot
     scenarioLabel: '',
     wasJammed: false,
@@ -265,26 +265,6 @@ export function createSession(ctx) {
     });
   }
 
-  // Sun shadows in the cockpit view (Medium and High quality): the sun's shadow camera is a small
-  // box round the cockpit, moved with the aircraft (a directional light's position only sets its direction).
-  const sunDir = new Vector3();
-  function cockpitShadows(inCockpit, position) {
-    const size = QUALITY_LEVELS[ctx.quality()]?.shadowMap ?? 0;
-    const on = inCockpit && size > 0;
-    renderer.shadowMap.autoUpdate = on;
-    if (s.shadowSize !== size) { // the quality changed: a new shadow map, or none
-      s.shadowSize = size;
-      parts.sun.castShadow = size > 0;
-      if (size > 0) parts.sun.shadow.mapSize.set(size, size);
-      parts.sun.shadow.map?.dispose();
-      parts.sun.shadow.map = null;
-    }
-    if (!on) return;
-    sunDir.set(...s.sky.sunDirection).normalize();
-    parts.sun.target.position.copy(position);
-    parts.sun.position.copy(position).addScaledVector(sunDir, 6);
-  }
-
   // The other aircraft: the AI's, or in a match the other players'.
   const others = () => (s.net ? s.net.views() : combat.agents);
   const TEAM_NAMES = { allied: 'Allied', central: 'Central' };
@@ -316,7 +296,9 @@ export function createSession(ctx) {
     for (const part of model.showInCockpit) part.visible = inCockpit;
     setUpperWingChord(model, inCockpit ? (COCKPITS[cockpitId(sim.aircraft)].upperWingChord ?? 1) : 1);
     if (inCockpit) s.cockpit.animate(sim.surfaces, s.panel.values);
-    cockpitShadows(inCockpit, position);
+    updateCockpitShadows({
+      renderer, sun: parts.sun, size: QUALITY_LEVELS[ctx.quality()]?.shadowMap ?? 0, inCockpit, position, sunDirection: s.sky.sunDirection,
+    });
     rig.update(sim.aircraft, position, quaternion, realDt);
 
     // The fight: tracers, strikes, enemy aircraft, the gun sight and the gun status.

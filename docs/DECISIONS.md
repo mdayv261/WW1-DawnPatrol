@@ -964,3 +964,8 @@ The propeller's turning angle is followed from the engine speed the flight model
 - **Protocol version 5.** The messages are the same, but the server and the page must agree on the stance, muzzles and hit boxes, so an old page is told to reload. Publish order as in D78: room server first, then the push.
 - **Compass cards** are black with white figures 20% larger, and now have white marks every 5 degrees (longer at 10, longest at 30). The red line stays.
 - **An outline has one row in AIRCRAFT_DATA.md,** not one for each point; `aircraftCode.test.js` accepts that.
+
+## D81. The cockpit shadow map is drawn once, whatever the view
+- **The fault:** shadows are only redrawn in the cockpit view, so a flight that began in an outside view had a shadow-casting sun but no shadow map. The browser then refused to draw anything lit by the sun: no ground, no aircraft.
+- **The fix:** `src/render/cockpitShadows.js` (moved out of `session.js`, so it can be tested) asks for one drawing of the map whenever it is missing. After that the outside views leave it alone, as before.
+- **Not chosen:** switching the sun's shadows off outside the cockpit. That makes the browser rebuild its materials at each change of view, which could cause a pause.
