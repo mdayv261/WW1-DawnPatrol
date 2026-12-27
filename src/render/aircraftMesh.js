@@ -55,4 +55,5 @@ export function setControlSurfaces(model, defl) {
   for (const a of c.ailerons) a.rotation.z = -a.userData.side * defl.roll;
   for (const e of c.elevators) e.rotation.z = -defl.pull;
   if (c.rudder) c.rudder.rotation.y = defl.yaw;
+  model.rudderCables?.update(defl.yaw);
 }

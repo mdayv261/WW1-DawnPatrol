@@ -8,7 +8,8 @@ import { Group } from 'three';
 import * as P from './parts.js';
 import { COCKPITS } from '../../aircraft/cockpits.js';
 import * as M from './livery.js';
-import { slottedWing } from './slottedWing.js';
+import { addRudderHorns } from './rudderCables.js';
+import { slottedWing, slotTrim } from './slottedWing.js';
 import { cockpitSpan, cockpitStrutTwins, cockpitWing, anchors, wingPlan, wingY, strutBay, addSurfaces, tailskid } from './layout.js';
 
 const BROWN = 0x7a4b2c; // reddish-brown top surfaces and body (estimate, from a 1918 report on B.6290)
@@ -42,7 +43,7 @@ export function createCamel(ac) {
     { x: -0.49 * L, w: W * 0.3, h: D * 0.32, y: 0 },
     { x: a.tailEnd, w: 0.08, h: 0.2, y: 0.06 },
   ];
-  group.add(P.fuselageSplit(stations, cockpitSpan(ac), body, 10));
+  group.add(P.fuselageSplit(stations, cockpitSpan(ac), body, 10, COCKPITS.camel.opening.halfWidth));
   // The cowling, then the parts the cockpit view hides (the cockpit draws its own hump and guns).
   const cowling = P.cylinderX(v.cowlingDiameter / 2, v.cowlingDiameter / 2 * 0.98, 0.5, P.lambert(COWL), a.noseX - 0.25, 0.05);
   cowling.scale.z = NOSE_WIDER;
@@ -61,16 +62,18 @@ export function createCamel(ac) {
   group.add(upperWing);
   const drawn = cockpitWing(upper, COCKPITS.camel);
   upperWing.userData.cockpitWing = drawn;
-  for (const w of [upper, lower]) {
-    const whole = P.wing({ ...w, thickness: THICKNESS, tip: 'square', colors: wingColours, material: wingMat, cuts: [AILERON] });
-    group.add(w === upper ? P.nose(whole) : whole); // the cockpit view has its own upper wing, below
-    addSurfaces(w === upper ? upperWing : group, controls.ailerons, w, AILERON, THICKNESS, wingColours, wingMat, 'aileron');
-  }
-  group.add(slottedWing(
-    { ...upper, x: upper.x * drawn.scale + drawn.shift, chord: upper.chord * drawn.scale },
-    THICKNESS * drawn.scaleY, COCKPITS.camel.upperWingSlots,
-    { cuts: [AILERON], tip: 'square', colors: wingColours, edge: WOOD, material: wingMat },
-  ));
+  // The upper wing has a slot above each gun, in the same place whether seen from the seat or outside.
+  // Outside it is full size (hidden from the seat); the cockpit view has its own, narrower and thinner.
+  const seat = { ...upper, x: upper.x * drawn.scale + drawn.shift, chord: upper.chord * drawn.scale };
+  const looks = { slotX: seat.x, cuts: [AILERON], tip: 'square', colors: wingColours, edge: WOOD, material: wingMat };
+  group.add(P.nose(slottedWing(upper, THICKNESS, COCKPITS.camel.upperWingSlots, { ...looks, edge: CREAM })));
+  group.add(P.nose(slotTrim(upper, THICKNESS, COCKPITS.camel.upperWingSlots, seat.x, P.lambert(CREAM))));
+  const seatWing = P.cockpitOnly(slottedWing(seat, THICKNESS * drawn.scaleY, COCKPITS.camel.upperWingSlots, looks));
+  seatWing.userData.part = 'cockpitWing';
+  group.add(seatWing);
+  addSurfaces(upperWing, controls.ailerons, upper, AILERON, THICKNESS, wingColours, wingMat, 'aileron');
+  group.add(P.wing({ ...lower, thickness: THICKNESS, tip: 'square', colors: wingColours, material: wingMat, cuts: [AILERON] }));
+  addSurfaces(group, controls.ailerons, lower, AILERON, THICKNESS, wingColours, wingMat, 'aileron');
   const struts = strutBay(upper, lower, 0.52 * (upper.span / 2), wood, { chordwise: 0.1, thin: 0.05 });
   for (const s of [-1, 1]) { // cabane struts from the fuselage to the upper wing
     struts.push(P.strut([upper.x + 0.35, D / 2 - 0.05, s * 0.18], [upper.x + 0.3, wingY(upper, 0.6) - 0.05, s * 0.6], 0.06, 0.035, wood));
@@ -90,6 +93,7 @@ export function createCamel(ac) {
   if (tailSurfaces.fin) group.add(tailSurfaces.fin);
   group.add(tailSurfaces.rudder);
   controls.rudder = tailSurfaces.rudder;
+  const rudderCables = addRudderHorns(group, tailSurfaces.rudder, COCKPITS.camel.rudderHorns, dark);
 
   // Undercarriage and tailskid.
   const hubY = a.contactY + a.wheelR;
@@ -121,5 +125,5 @@ export function createCamel(ac) {
 
   const prop = P.propeller(ac.propeller.diameter, a.propX, P.lambert(0x6b4b2a), { hub: 0.14, chord: 0.17 });
   group.add(prop);
-  return { group, prop, controls, stations, upperWing };
+  return { group, prop, controls, stations, upperWing, rudderCables };
 }

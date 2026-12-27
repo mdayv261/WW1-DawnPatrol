@@ -70,21 +70,37 @@ export function fuselageRing(s, segments = 8) {
   return ring;
 }
 
-export function fuselage(stations, material, segments = 8) {
+export function fuselage(stations, material, segments = 8, capEnd = true) {
   const sorted = [...stations].sort((a, b) => b.x - a.x); // nose to tail
-  return new Mesh(loft(sorted.map((s) => fuselageRing(s, segments))), material);
+  return new Mesh(loft(sorted.map((s) => fuselageRing(s, segments)), { capEnd }), material);
+}
+
+// The end of a fuselage with its middle left open, `halfWidth` each side, for the pilot's feet.
+function openEnd(ring, halfWidth, material) {
+  const positions = [];
+  const edge = ([x, y, z]) => [x, y, Math.max(-halfWidth, Math.min(halfWidth, z))];
+  ring.forEach((p, j) => {
+    const q = ring[(j + 1) % ring.length];
+    positions.push(...p, ...q, ...edge(p), ...q, ...edge(q), ...edge(p));
+  });
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  g.computeVertexNormals();
+  return new Mesh(g, material);
 }
 
 // The fuselage in three lofts, split at the back and front of the cockpit opening ([back, front]):
 // the part behind, the cockpit section (tagged as nose: hidden in the cockpit view, where the
-// cockpit draws its own walls, rim and decking) and the part ahead.
-export function fuselageSplit(stations, [back, front], material, segments = 8) {
+// cockpit draws its own walls, rim and decking) and the part ahead. With `footwell` (a half width)
+// the part ahead is open at the back, so the pilot can see under the instrument board.
+export function fuselageSplit(stations, [back, front], material, segments = 8, footwell = 0) {
   const at = (x) => ({ ...stations[0], x, ...fuselageAt(stations, x) });
   const ahead = [...stations.filter((s) => s.x > front), at(front)];
   const section = [at(front), ...stations.filter((s) => s.x < front && s.x > back), at(back)];
   const rear = [at(back), ...stations.filter((s) => s.x < back)];
   const g = new Group();
-  g.add(fuselage(ahead, material, segments));
+  g.add(fuselage(ahead, material, segments, footwell === 0));
+  if (footwell > 0) g.add(openEnd(fuselageRing(at(front), segments), footwell, material));
   g.add(nose(fuselage(section, material, segments)));
   g.add(fuselage(rear, material, segments));
   return g;

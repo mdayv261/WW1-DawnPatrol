@@ -1001,3 +1001,13 @@ The propeller's turning angle is followed from the engine speed the flight model
 - **Both depth and thickness** are halved because the pilot looks along the wing at only about 7 degrees: through the full thickness the slots would show no sky.
 - **A separate wing for the cockpit view** (`slottedWing.js`); the outside view, flight model and hit boxes keep the true wing, as for the SPAD.
 - **The nose and cowling are 5 % wider** in both views. The hit boxes are unchanged. No change to the messages or the physics, so the room server needs no update.
+
+## D87. The Camel's wing slots show from outside too
+- **Product owner:** the slots of D86 are cut through the full-size upper wing as well, the same size and in the same place above the guns, so they show in every outside view and on other players' Camels. The wing's size outside, the flight model and the hit boxes are unchanged; the room server needs no update. A narrow cream binding strip round each slot makes it show against the brown fuselage behind.
+
+## D88. The Camel's cut-off instrument board, rudder bar and cables
+- **Product owner:** the board ends 3 cm below its lowest dial, with a wooden batten along the cut (`panel.bottomY`). Under it the pilot looks down into the footwell.
+- **Rudder bar** (`cockpit/rudderBar.js`): a tube across the footwell turning on a post, a metal pedal at each end, and a cable from each end back along the cockpit walls. Right rudder pushes the right pedal forward.
+- **Outside** (`models/rudderCables.js`): a horn each side of the rudder, and a cable from each into the fuselage. The two ends are not drawn joined inside the closed rear fuselage, where nobody can see them.
+- **The fuselage ahead of the board is now open at the back** on this aircraft (`fuselageSplit`'s footwell), since it used to be closed off just behind the board.
+- Sizes and places are estimates, for looks only; no effect on flight or hit boxes.

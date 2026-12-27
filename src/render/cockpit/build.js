@@ -2,7 +2,7 @@
 // shape (the model's stations) and its instruments (ui/instrumentPanel.js). Shown only in the
 // cockpit view; the model hides the fuselage section it replaces.
 
-import { Group, Mesh, Shape, ShapeGeometry, CapsuleGeometry } from 'three';
+import { BoxGeometry, Group, Mesh, Shape, ShapeGeometry, CapsuleGeometry } from 'three';
 import { COCKPITS, cockpitId } from '../../aircraft/cockpits.js';
 import { gunMounts } from '../../weapons/mounts.js';
 import { wingPlan, cockpitSpan } from '../models/layout.js';
@@ -11,6 +11,7 @@ import { cockpitMaterials } from './materials.js';
 import { coaming, walls, frames, decking, gun, ringSight, windscreen, stick, throttle, deckHeight, scaleUV, rod, archHeight } from './parts.js';
 import { gunPosts, gunRing, deckFittings, gunPad, rivets } from './fittings.js';
 import { gauge } from './gauges.js';
+import { rudderBar } from './rudderBar.js';
 
 const named = (name, object) => {
   object.name = name;
@@ -33,7 +34,9 @@ export function buildCockpit(aircraft, eye, stations, panel, strut = null) {
 
   group.add(named('coaming', coaming(stations, opening, m.leather)));
   // The walls run on to the end of the fuselage section the model hides (just ahead of the board).
-  const section = { ...opening, front: cockpitSpan(aircraft)[1] };
+  // Where the board stops short of the floor, the pilot sees the rudder bar in the footwell beyond it.
+  const well = c.rudderBar;
+  const section = { ...opening, front: well ? well.footwellTo : cockpitSpan(aircraft)[1] };
   group.add(walls(stations, section, c.floorY, m.walls, m.decking, m.floor));
   group.add(frames(stations, opening, c.floorY, m.frame, m.steel, c.style.frame === 'tube'));
   // The decking starts at the opening, or just ahead of the panel where the rim arches over the panel
@@ -51,7 +54,7 @@ export function buildCockpit(aircraft, eye, stations, panel, strut = null) {
   // closes across the front): straight sides, an arched top.
   const outline = new Shape();
   const hw = opening.halfWidth + 0.02;
-  const bottom = c.floorY - c.panel.topY;
+  const bottom = (c.panel.bottomY ?? c.floorY) - c.panel.topY;
   const topAt = opening.frontArch !== undefined
     ? (z) => archHeight(stations, opening, Math.min(Math.abs(z), opening.halfWidth)) - opening.rimRadius * 0.5
     : (z) => deckHeight(stations, c.panel.x, z, c.decking.hump) - 0.004;
@@ -68,6 +71,11 @@ export function buildCockpit(aircraft, eye, stations, panel, strut = null) {
   const plate = new Mesh(plateGeometry, steel ? m.bulkhead : m.plywood);
   plate.position.x = 0.002;
   board.add(plate);
+  if (c.panel.bottomY !== undefined) { // a wooden batten along the cut edge
+    const batten = new Mesh(new BoxGeometry(0.016, 0.014, 2 * hw), m.grip);
+    batten.position.set(0.006, bottom, 0);
+    board.add(batten);
+  }
   if (steel) { // rows of rivets along the top and across, and a seam down the middle
     const points = [];
     for (let z = -hw + 0.03; z <= hw - 0.03; z += 0.035) for (const y of [-0.06, -0.24, -0.42]) points.push([-0.001, y, z]);
@@ -133,6 +141,12 @@ export function buildCockpit(aircraft, eye, stations, panel, strut = null) {
   group.add(column.group);
   const lever = throttle(c.throttle, m);
   group.add(lever.group);
+  const pedals = well && rudderBar(well, c.floorY, m);
+  if (pedals) {
+    const firewall = new Mesh(new BoxGeometry(0.01, 0.6, 2 * opening.halfWidth), m.black); // closes the footwell, below the decking
+    firewall.position.set(well.footwellTo, c.floorY + 0.3, 0);
+    group.add(pedals.group, firewall);
+  }
 
   // An instrument on the right-hand wing strut (the German airspeed indicators), turned toward the pilot.
   const onStrut = panel.instruments.findIndex((i) => i.mount === 'strut');
@@ -161,11 +175,12 @@ export function buildCockpit(aircraft, eye, stations, panel, strut = null) {
     o.receiveShadow = true;
   });
 
-  // Each frame: the stick and throttle follow the controls; the switches show the ignition.
+  // Each frame: the stick, rudder bar and throttle follow the controls; the switches show the ignition.
   function animate(surfaces, values) {
     if (surfaces) {
       column.pivot.rotation.z = (surfaces.pull ?? 0) * STICK_PULL;
       column.pivot.rotation.x = (surfaces.roll ?? 0) * STICK_ROLL;
+      pedals?.turn(surfaces.yaw ?? 0); // right rudder: right pedal forward
       lever.lever.rotation.z = (0.5 - (surfaces.throttle ?? 0)) * THROTTLE_SWEEP;
     }
     const on = values?.switches?.on ?? true;

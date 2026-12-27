@@ -30,6 +30,10 @@
 //   the true trailing edge its rear edge stands. Optional; the full wing when absent.
 // upperWingThickness: its thickness there, a share of the true one. upperWingSlots: two openings through
 //   it there, one each side: centred z out, `length` front to back and `width` across.
+// panel.bottomY: the board is cut off there; it reaches the floor when absent. rudderBar: in the footwell seen under
+//   the board: the tube's place, half length and greatest turn (rad), where its cables leave the cockpit ([x, y, half
+//   width]) and how far forward the footwell goes. rudderHorns: on the rudder at its hinge, and where their cables
+//   enter the fuselage.
 
 export const COCKPITS = {
   camel: {
@@ -40,7 +44,9 @@ export const COCKPITS = {
     floorY: -0.2,
     decking: { to: 1.45, halfWidth: 0.45, hump: { height: 0.07, halfWidth: 0.22, fade: [0.3, 0.7] } }, // the hump over the breeches, dying away ahead
     // of them so the barrels lie on the nose, as on the SPAD (product owner)
-    panel: { x: -0.14, topY: 0.49, tilt: 0.1 },
+    panel: { x: -0.14, topY: 0.49, tilt: 0.1, bottomY: 0.27 }, // cut off just below the lowest dial (product owner)
+    rudderBar: { x: 0.08, y: -0.08, halfWidth: 0.2, travel: 0.35, cableTo: [-1.06, -0.04, 0.18], footwellTo: 0.42 },
+    rudderHorns: { y: 0.2, halfWidth: 0.14, entry: [-2.35, 0.06, 0.1] },
     crashPad: false, // no leather pad above the panel (product owner)
     breechX: -0.1,
     windscreen: { kind: 'small', x: 0.12, halfWidth: 0.12, baseY: 0.69, height: 0.11 }, // above the guns, so the glass is not in front of them

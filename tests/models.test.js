@@ -247,6 +247,8 @@ describe('control surfaces', () => {
 
       it('right rudder swings the rudder\'s trailing edge to the right', () => {
         const m = build(ac);
+        // The blade alone: the Camel's control horns stick out further than its trailing edge swings.
+        for (const o of [...m.controls.rudder.children]) if (o.userData.part === 'rudderHorns') o.removeFromParent();
         const rest = box(m.controls.rudder);
         setControlSurfaces(m, { ...REST, yaw: 0.3 });
         expect(box(m.controls.rudder).max.z).toBeGreaterThan(rest.max.z + 0.1);
