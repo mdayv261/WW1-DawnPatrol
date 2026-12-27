@@ -6,9 +6,15 @@ Read this at the start of every session.
 
 **Early War add-on (E1-E6): published 18 Oct 2026.**
 
+## SPAD XIII compass (D83), 27 Dec 2026
+
+**Done:** the compass is the size of the Nieuport's and sits between the tops of the RPM and airspeed dials. The dials beside it moved outward slightly to make room. Drawing only. **Left to do:** push to publish (needs the product owner's permission).
+
+**To test in the browser:** Late War, fly the SPAD XIII and look at the panel.
+
 ## Nieuport 11 with the Camel's cockpit (D82), 27 Dec 2026
 
-**Done:** the Nieuport 11 has the Camel's cockpit and instrument panel, without the nose guns, and its metal nose runs smoothly into the cowling. Drawing only. Frame render 4-5 ms in the cockpit (CPU and GPU, 1280x760, Medium). **Left to do:** push to publish (needs the product owner's permission); the room server needs no update.
+**Done:** the Nieuport 11 has the Camel's cockpit and instrument panel, without the nose guns, and its metal nose runs smoothly into the cowling. Drawing only. Frame render 4-5 ms in the cockpit (CPU and GPU, 1280x760, Medium). **Published 27 Dec 2026** (bed7adc).
 
 **To test in the browser:** Early War, fly the Nieuport 11. The cockpit should look like the Camel's, with a clear metal nose ahead. From outside, the nose should meet the cowling smoothly.
 

@@ -25,13 +25,15 @@ export const PANELS = {
     // Dial lettering the product owner chose for the SPAD, in place of the French words (TOURS, ALTITUDE).
     labels: { tachometer: 'RPM', altimeter: 'Height x 1000 m', airspeedUnitsTop: true, airspeedUnits: 'KM/HR' },
     size: [0.46, 0.18],
+    // The compass is the Camel's size, centred level with the tops of the two large dials (product owner). The
+    // other dials stand a little further out than they did, to leave room for it.
     instruments: [
-      { kind: 'tachometer', x: 0.3, y: 0.45, r: 0.32 }, // Jaeger type AM (S48)
-      { kind: 'airspeed', x: 0.68, y: 0.45, r: 0.28 }, // km/h (E)
-      { kind: 'altimeter', x: 0.88, y: 0.4, r: 0.2, face: 'hatot', range: 5000 }, // metres (E); dial after the L. Hatot French altimeter, 0-5,000 m in one turn (S51)
-      { kind: 'waterTemp', x: 0.1, y: 0.4, r: 0.16 }, // water-cooled Hispano-Suiza (E)
-      { kind: 'fuelPressure', x: 0.12, y: 0.8, r: 0.12 }, // (E)
-      { kind: 'compass', x: 0.5, y: 0.82, r: 0.14 }, // (E)
+      { kind: 'tachometer', x: 0.265, y: 0.45, r: 0.32 }, // Jaeger type AM (S48)
+      { kind: 'airspeed', x: 0.715, y: 0.45, r: 0.28 }, // km/h (E)
+      { kind: 'altimeter', x: 0.919, y: 0.46, r: 0.2, face: 'hatot', range: 5000 }, // metres (E); dial after the L. Hatot French altimeter, 0-5,000 m in one turn (S51)
+      { kind: 'waterTemp', x: 0.06, y: 0.47, r: 0.16 }, // water-cooled Hispano-Suiza (E)
+      { kind: 'fuelPressure', x: 0.1, y: 0.84, r: 0.12 }, // (E)
+      { kind: 'compass', x: 0.5, y: 0.15, r: 0.2 }, // (E)
     ],
   },
   dr1: {

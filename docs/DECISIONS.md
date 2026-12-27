@@ -977,3 +977,7 @@ The propeller's turning angle is followed from the engine speed the flight model
 - **No Vickers guns and no hump:** the Nieuport's Lewis is on the wing, and the hump only covers the Camel's guns.
 - **The nose swells smoothly into the round cowling.** The decking follows the fuselage's shape, so it meets the cowling without a step inside and out. The swelling sides replace the flat cheek panels. The decking has the model's plain metal finish (`deckingPattern: 'bare'`) instead of worn paint.
 - **Drawing only.** Flight, hit boxes and crash points are identical, so the room server needs no update.
+
+## D83. The SPAD XIII's compass is larger and sits between the tops of the two main dials
+- **Product owner's choice.** It is the size of the Nieuport's compass (72 mm, was 50 mm), centred level with the tops of the tachometer and airspeed dials. No source for the real layout was found.
+- **The other dials stand up to 18 mm further out,** because the compass's square housing would otherwise overlap the two large dials. Their sizes are unchanged.

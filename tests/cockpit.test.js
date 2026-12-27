@@ -281,6 +281,27 @@ describe('narrow brown rims that arch over the front of the cockpit', () => {
 });
 
 
+describe("the SPAD XIII's compass", () => {
+  const { size: [pw, ph], instruments } = PANELS.spad13;
+  const get = (kind) => instruments.find((i) => i.kind === kind);
+  const compass = get('compass');
+
+  it("is the size of the Nieuport's", () => {
+    expect(compass.r * ph).toBeCloseTo(PANELS.n11.instruments.find((i) => i.kind === 'compass').r * PANELS.n11.size[1], 6);
+  });
+
+  it('is centred level with the tops of the tachometer and airspeed dials, and clear of both', () => {
+    const tops = ['tachometer', 'airspeed'].map((k) => (get(k).y - get(k).r) * ph);
+    expect(Math.abs(compass.y * ph - (tops[0] + tops[1]) / 2)).toBeLessThan(0.001);
+    for (const k of ['tachometer', 'airspeed']) { // its square housing (gauges.js) against their round bezels
+      const d = get(k);
+      const dx = Math.abs(d.x - compass.x) * pw - compass.r * ph * 1.3;
+      const dy = (d.y - compass.y - compass.r * 0.75) * ph;
+      expect(Math.hypot(dx, Math.max(0, dy)), k).toBeGreaterThan(d.r * ph * 1.12);
+    }
+  });
+});
+
 describe("the Nieuport 11 has the Camel's cockpit, blended into its own nose", () => {
   const n11 = ALL_AIRCRAFT.find((a) => a.id === 'n11');
   const camel = ALL_AIRCRAFT.find((a) => a.id === 'camel');
