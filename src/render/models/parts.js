@@ -8,6 +8,7 @@ import {
   CircleGeometry, Group, Shape, ExtrudeGeometry, MeshLambertMaterial, MeshBasicMaterial, Vector3,
   Quaternion, DoubleSide,
 } from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 export const lambert = (color, extra = {}) => new MeshLambertMaterial({ color, flatShading: true, ...extra });
 export const vertexColoured = () => new MeshLambertMaterial({ vertexColors: true, flatShading: true, side: DoubleSide });
@@ -116,14 +117,16 @@ const TIPS = {
 // at (x, y) (mid-chord at the root), with dihedral (radians) and a rounded or
 // square tip. `colors` colours the six faces round the section: the first three the upper
 // surface (leading edge to trailing edge), the last three the underside.
-export function wing({ span, chord, thickness = 0.07, dihedral = 0, tip = 'round', x = 0, y = 0, colors = null, material, part = 'wing', cuts = [] }) {
+// `rootGap` (metres each side of the centre line) leaves out the middle, for a wing whose two
+// panels attach to the sides of the fuselage.
+export function wing({ span, chord, thickness = 0.07, dihedral = 0, tip = 'round', x = 0, y = 0, colors = null, material, part = 'wing', cuts = [], rootGap = 0 }) {
   const half = span / 2;
   // Trailing-edge cut-outs for hinged surfaces: { from, to (fractions of the
   // half-span), depth (fraction of the chord removed) }. Each side of the
   // wing is cut the same way.
   const depthAt = (f) => cuts.reduce((d, c) => (f > c.from && f < c.to ? Math.max(d, c.depth) : d), 0);
   // Stations from the root outward: [fraction of half-span, chord left, cut depth].
-  const fractions = [...new Set([0, 0.3, 0.6, ...TIPS[tip].map(([f]) => f), ...cuts.flatMap((c) => [c.from, c.to])])].sort((a, b) => a - b);
+  const fractions = [...new Set([rootGap / half, 0.3, 0.6, ...TIPS[tip].map(([f]) => f), ...cuts.flatMap((c) => [c.from, c.to])])].sort((a, b) => a - b);
   const chordAt = (f) => {
     const tips = [[0.6, 1], ...[...TIPS[tip]].reverse()];
     for (let i = 0; i < tips.length - 1; i++) {
@@ -142,8 +145,9 @@ export function wing({ span, chord, thickness = 0.07, dihedral = 0, tip = 'round
     if (after !== before) side.push([f, chordAt(f), after]);
   }
   // Mirror to the other wing: reversed order, so each step in a cut is met in the right order.
-  const stations = [...side.slice(1).reverse().map(([f, c, d]) => [-f, c, d]), ...side];
-  const rings = stations.map(([f, c, cut]) => {
+  const left = [...side].reverse().map(([f, c, d]) => [-f, c, d]);
+  const panels = rootGap > 0 ? [left, side] : [[...left.slice(0, -1), ...side]];
+  const ring = ([f, c, cut]) => {
     const z = f * half;
     const full = chord * c;
     const ch = full * (1 - cut); // chord left after the cut
@@ -158,8 +162,9 @@ export function wing({ span, chord, thickness = 0.07, dihedral = 0, tip = 'round
       [mid - ch * 0.25, cy - t * 0.3, z],
       [mid + ch * 0.25, cy - t * 0.45, z],
     ];
-  });
-  const mesh = new Mesh(loft(rings, { colors, faceColors: true }), material);
+  };
+  const lofts = panels.map((stations) => loft(stations.map(ring), { colors, faceColors: true }));
+  const mesh = new Mesh(lofts.length > 1 ? mergeGeometries(lofts) : lofts[0], material);
   mesh.userData = { part, span, chord }; // for the tests
   return mesh;
 }

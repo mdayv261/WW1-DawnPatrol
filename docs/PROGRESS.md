@@ -6,6 +6,16 @@ Read this at the start of every session.
 
 **Early War add-on (E1-E6): published 18 Oct 2026.**
 
+## Fokker E.IV wing no longer crosses the cockpit (D79), 27 Dec 2026
+
+**Done:** the E.IV's wing was drawn as one slab through the cockpit and hid the lower half of the rev counter. It is now two panels that meet the fuselage sides. Drawing only: flight, damage and hit boxes are unchanged. New tests check that the wing hides none of the dials in the cockpit and leaves no gap at the roots.
+
+**Left to do:** push to publish (needs the product owner's permission). The room server needs no update.
+
+**Known issue:** the E.IV's airspeed indicator, meant to be on the port wing root (S54), is placed under the wing (centre at 0.26 m, the wing at 0.45 m), so the pilot cannot see it. It was like this before.
+
+**To test in the browser:** Early War, fly the Fokker E.IV and look down in the cockpit: the whole rev counter should show. From outside, the wing should meet the fuselage with no gap.
+
 ## Early War E6: published (D78)
 
 **Done (product owner's go, 18 Oct 2026):**

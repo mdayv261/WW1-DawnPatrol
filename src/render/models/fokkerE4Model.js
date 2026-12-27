@@ -51,7 +51,9 @@ export function createE4(ac) {
 
   // The shoulder wing: no ailerons, the whole wing warps (S55, S56).
   const [wingP] = wingPlan(ac);
-  group.add(P.wing({ ...wingP, thickness: 0.09, tip: 'round', ...linenWing() }));
+  // Two panels fixed to the fuselage, so the cockpit between them is clear. The wing is near the top,
+  // where the sides curve in, so the panels start well inside the fuselage's widest point.
+  group.add(P.wing({ ...wingP, thickness: 0.09, tip: 'round', rootGap: W * 0.27, ...linenWing() }));
   const controls = { ailerons: [], elevators: [], rudder: null };
 
   // The pylon over the cockpit and the one under the fuselage on the undercarriage, with four

@@ -305,3 +305,54 @@ describe('wing undersides', () => {
     expect(under).toBeGreaterThan(10);
   });
 });
+
+describe("the Fokker E.IV's wing", () => {
+  const e4 = ALL_AIRCRAFT.find((a) => a.id === 'e4');
+  const { model, cockpit } = build(e4);
+  const wings = [];
+  model.group.updateMatrixWorld(true);
+  cockpit.group.updateMatrixWorld(true);
+  model.group.traverse((o) => { if (o.isMesh && o.userData.part === 'wing') wings.push(o); });
+
+  it('is two panels fixed to the fuselage sides: none of it is between the pilot and the dials in the cockpit', () => {
+    const { x, y, z } = eyePosition(e4);
+    const eye = new Vector3(x, y, z ?? 0);
+    const gauges = [];
+    cockpit.group.traverse((o) => { if (o.name === 'gauge') gauges.push(o); });
+    expect(wings).toHaveLength(1);
+    expect(gauges).toHaveLength(PANELS.e4.instruments.length);
+    // Not the airspeed indicator out on the port wing: it is placed too low, under the wing (docs/PROGRESS.md, known issues).
+    const inCockpit = gauges.filter((g) => Math.abs(bounds(g).getCenter(new Vector3()).z) < e4.visual.fuselageWidth / 2);
+    expect(inCockpit).toHaveLength(3);
+    for (const g of inCockpit) {
+      const b = bounds(g);
+      const c = b.getCenter(new Vector3());
+      // The middle of the dial, and near its top, bottom and sides.
+      for (const [dy, dz] of [[0, 0], [0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]]) {
+        const to = new Vector3(c.x, c.y + dy * (b.max.y - b.min.y), c.z + dz * (b.max.z - b.min.z)).sub(eye);
+        const ray = new Raycaster(eye, to.clone().normalize(), 0, to.length() - 0.05);
+        expect(ray.intersectObjects(wings, false), `dial at ${c.toArray().map((v) => v.toFixed(2))}`).toHaveLength(0);
+      }
+    }
+  });
+
+  it('leaves no gap at the roots: each panel starts inside the fuselage, at the height of the wing', () => {
+    // The wing is near the top of the fuselage, where the sides curve in, so the widest point is no guide.
+    const pos = wings[0].geometry.attributes.position;
+    const [plan] = wingPlan(e4);
+    const points = Array.from({ length: pos.count }, (_, k) => new Vector3().fromBufferAttribute(pos, k));
+    const root = Math.min(...points.map((p) => Math.abs(p.z)));
+    expect(root).toBeGreaterThan(0.12); // clear of the instrument board (0.24 m wide)
+    const body = [];
+    model.group.traverse((o) => { if (o.isMesh && !wings.includes(o)) body.push(o); });
+    const down = new Vector3(0, -1, 0);
+    for (const s of [-1, 1]) {
+      const under = points.filter((p) => Math.abs(p.z - s * root) < 1e-4 && p.y < plan.y - 0.01); // the underside of the root
+      expect(under.length).toBeGreaterThan(0);
+      for (const p of under) {
+        const top = new Raycaster(new Vector3(p.x, 2, p.z), down).intersectObjects(body, false).filter((h) => h.point.y < plan.y + 0.05)[0];
+        expect(top.point.y).toBeGreaterThan(p.y); // the fuselage skin is above it, so the end is buried
+      }
+    }
+  });
+});

@@ -948,3 +948,7 @@ The propeller's turning angle is followed from the engine speed the flight model
 - **The server timing limit in the performance test is 100 ms,** not 50 ms. GitHub's shared machine, running every test at once, measured 52 ms; the code itself is no slower. A wall-clock limit must leave room for a slow, busy test machine.
 - **Undo:** revert the merge commit (072dcfc) and roll the Cloudflare server back to its previous version. Both are needed, because the protocol versions must match.
 
+## D79. The Fokker E.IV's wing is drawn as two panels
+- **Two panels, one each side of the fuselage,** as on the real aircraft, instead of one slab from tip to tip. The slab passed through the cockpit and hid part of the rev counter.
+- **`wing()` has a `rootGap` option for this** (metres each side of the centre line). The E.IV uses 0.27 of the fuselage width: the wing is near the top of the fuselage, where the sides curve in, so its panels must start that far in for no gap to show. The other aircraft are unchanged.
+- **Drawing only.** The flight model, damage and hit boxes still use the full wing.
