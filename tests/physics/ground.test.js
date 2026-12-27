@@ -24,8 +24,11 @@ function headingChange(sim, h0) {
   return d;
 }
 
-// A scripted take-off: full power, rudder holds the heading, wings level,
-// gentle back stick from 0.9 x stall speed. Returns lift-off details.
+// A scripted take-off as tailskid pilots flew it: full power, rudder holds the heading, wings
+// level, the tail raised once there is some airflow, then gentle back stick just above the
+// stall speed. Most of these aircraft sit close to their stalling angle, so pulling back early
+// with the tail still down would stall the wing. Returns lift-off details.
+const TAIL_UP = 6 / DEG; // attitude on the run, rad
 function takeOff(ac) {
   const { sim, input } = parked(ac);
   const vs = stallSpeed(ac, common, 0);
@@ -38,7 +41,10 @@ function takeOff(ac) {
     const yawRate = -sim.state.angularVelocity.y;
     input.yaw = Math.max(-1, Math.min(1, -4 * headingChange(sim, h0) - 1.5 * yawRate));
     input.roll = Math.max(-1, Math.min(1, -2 * a.bank - 0.5 * sim.state.angularVelocity.x));
-    input.pull = sim.diag && sim.diag.speed > 0.9 * vs ? 0.35 : 0;
+    const v = sim.diag ? sim.diag.speed : 0;
+    input.pull = 0;
+    if (v > 1.05 * vs) input.pull = 0.35;
+    else if (v > 0.4 * vs) input.pull = Math.max(-1, Math.min(1, 3 * (TAIL_UP - a.pitch) - 0.5 * sim.state.angularVelocity.z));
     sim.step(DT, input);
     if (sim.crashed) return { crashed: sim.crashReason };
     if (sim.diag.onGround) {
@@ -58,16 +64,20 @@ function takeOff(ac) {
 }
 
 // Glide onto the field from `height` m at 1.25 x stall speed with the given
-// sink rate, engine at idle, holding the three-point attitude and steering
+// sink rate, engine at idle, holding the landing attitude and steering
 // straight with the rudder on the roll-out, as a pilot would. Once slow, the stick comes fully
 // back to hold the tail down: an aircraft that sits near its stalling angle (the Dr.I) still
 // has the wings carrying much of its weight then, and could lean over onto a wingtip.
 const STICK_BACK = 0.9; // x stall speed
+// The nose is held no higher than this in the air: the steepest-sitting aircraft would stall
+// metres up if held at their parked attitude. The tail comes down after the wheels touch.
+const FLARE = 12 / DEG; // rad
 function land(ac, sinkRate, seconds = 40, height = 3, drift = 0) {
   const sim = new Simulation();
   sim.startOnGround(ac);
   const vs = stallSpeed(ac, common, 0);
-  const state = levelState(sim.state.position.y + height, 1.25 * vs, ac.gear.groundAngle * 0.6);
+  const flare = Math.min(ac.gear.groundAngle, FLARE);
+  const state = levelState(sim.state.position.y + height, 1.25 * vs, flare * 0.6);
   state.velocity.y = -sinkRate;
   // Sideways drift toward the right wing (body +Z), in m/s.
   state.velocity.add(new Vector3(0, 0, drift).applyQuaternion(state.quaternion));
@@ -82,7 +92,7 @@ function land(ac, sinkRate, seconds = 40, height = 3, drift = 0) {
     // Tail-draggers are directionally unstable on the ground; this pilot
     // damps the swing firmly (a lightly damped rudder ground-loops).
     input.yaw = Math.max(-1, Math.min(1, -3 * headingChange(sim, h0) - 6 * -sim.state.angularVelocity.y));
-    input.pull = Math.max(-1, Math.min(1, 3 * (ac.gear.groundAngle - a.pitch) - 0.5 * sim.state.angularVelocity.z));
+    input.pull = Math.max(-1, Math.min(1, 3 * (flare - a.pitch) - 0.5 * sim.state.angularVelocity.z));
     input.roll = Math.max(-1, Math.min(1, -2 * a.bank - 0.5 * sim.state.angularVelocity.x));
     if (sim.diag?.onGround && sim.diag.speed < STICK_BACK * vs) input.pull = 1;
     sim.step(DT, input);
@@ -115,14 +125,11 @@ describe('ground handling', () => {
         expect(sim.state.chocked).toBe(false);
       });
 
-      // The Dr.I sits 16.5 degrees nose up, near its stalling angle, so with the tail left down (as
-      // this scripted pilot does) it flies off only just above the stalling speed.
-      const slowest = ac.id === 'dr1' ? 1.02 : 1.05;
-      it(`takes off at full power: lifts off at ${slowest}-1.35 x stall speed within 250 m`, () => {
+      it(`takes off at full power: lifts off at 1.05-1.35 x stall speed within 250 m`, () => {
         const r = takeOff(ac);
         expect(r.crashed).toBeUndefined();
         expect(r.noLiftOff).toBeUndefined();
-        expect(r.speed / r.vs).toBeGreaterThan(slowest);
+        expect(r.speed / r.vs).toBeGreaterThan(1.05);
         expect(r.speed / r.vs).toBeLessThan(1.35);
         expect(r.distance).toBeGreaterThan(50);
         expect(r.distance).toBeLessThan(250);

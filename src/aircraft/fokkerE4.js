@@ -45,8 +45,8 @@ export const fokkerE4 = {
     track: 1.74, // m (E) scaled from the span
     wheelRadius: 0.33, // m (E)
     mainAhead: 0.08, // fraction of length (E)
-    tailAt: 0.62, // fraction of length (E)
-    groundAngle: 0.192, // rad (E)
+    tailAt: 0.66, // tailskid behind the centre of gravity, fraction of length (E): placed under the tail as on the drawing (S69)
+    groundAngle: 0.1885, // rad, three-point attitude, 10.8 degrees nose up (E): between two modern drawings, 9.3 and 12 degrees (S69)
   },
   cockpit: {
     eyeBehind: 1.0, // m behind the centre of gravity (E) behind the wing's trailing edge
@@ -59,6 +59,12 @@ export const fokkerE4 = {
     tailSpan: 3.0, // all-moving elevator span (E)
     tailChord: 0.8, // (E)
     finHeight: 1.0, // all-moving comma rudder; there is no fixed fin (E)
+    // Side view: [ahead of, above] the point where it touches the ground, after the drawing (S69).
+    tailskid: {
+      thickness: 0.05, // (E)
+      outline: [[0, 0], [0.1, 0.02], [0.86, 0.52], [0.84, 0.57], [0.08, 0.07], [0, 0.04]],
+      brace: [[0.2, 0.1], [0.2, 0.6]], // the post up to the fuselage's end
+    },
     fuselageDepth: 0.9, // (E)
     fuselageWidth: 0.75, // (E)
     cowlingDiameter: 1.15, // (E) round the two-row engine

@@ -25,8 +25,8 @@ function room(...names) {
 }
 
 describe('the era in the lobby', () => {
-  it('is protocol version 5, with Late War and mixed eras off by default', () => {
-    expect(PROTOCOL_VERSION).toBe(5);
+  it('is protocol version 6, with Late War and mixed eras off by default', () => {
+    expect(PROTOCOL_VERSION).toBe(6);
     expect(DEFAULT_SETTINGS.era).toBe('late');
     expect(DEFAULT_SETTINGS.mixedEras).toBe(false);
     expect(cleanSettings({ era: 'early', mixedEras: true })).toMatchObject({ era: 'early', mixedEras: true });

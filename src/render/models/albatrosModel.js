@@ -6,7 +6,7 @@
 import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
-import { cockpitSpan, anchors, wingPlan, wingY, addSurfaces } from './layout.js';
+import { cockpitSpan, anchors, wingPlan, wingY, addSurfaces, tailskid } from './layout.js';
 
 const WOOD = 0xb98c52; // natural plywood fuselage
 const GREEN = 0x3e6a38; // nose and tail (Jasta 46)
@@ -90,9 +90,7 @@ export function createAlbatros(ac) {
     group.add(P.wheel(a.wheelR, 0.12, P.lambert(0x1c1c1c), a.mainX, hubY, s * a.track / 2));
   }
   group.add(P.box(0.04, 0.04, a.track, dark, a.mainX, hubY, 0));
-  const skid = P.strut([tailEnd + 0.45, -0.05, 0], [a.tailX, a.tailY, 0], 0.06, 0.05, dark);
-  skid.userData.part = 'skid';
-  group.add(skid);
+  group.add(tailskid(ac, a, dark));
 
   // Markings: black crosses on the wings and fuselage, "Stropp" in black.
   const sideZ = (x) => P.fuselageAt(stations, x).w / 2;

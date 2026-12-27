@@ -6,7 +6,7 @@
 import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
-import { cockpitSpan, cockpitStrutTwins, cockpitWing, anchors, wingPlan, wingY, strutBay, addSurfaces } from './layout.js';
+import { cockpitSpan, cockpitStrutTwins, cockpitWing, anchors, wingPlan, wingY, strutBay, addSurfaces, tailskid } from './layout.js';
 import { COCKPITS } from '../../aircraft/cockpits.js';
 
 const GREEN = 0x56633a; // upper surfaces and body (Smithsonian: green and brown camouflage)
@@ -85,9 +85,7 @@ export function createSpad(ac) {
     group.add(P.wheel(a.wheelR, 0.12, P.lambert(0x1c1c1c), a.mainX, hubY, s * a.track / 2));
   }
   group.add(P.box(0.04, 0.04, a.track, dark, a.mainX, hubY, 0));
-  const skid = P.strut([a.tailEnd + 0.45, -0.05, 0], [a.tailX, a.tailY, 0], 0.06, 0.05, dark);
-  skid.userData.part = 'skid';
-  group.add(skid);
+  group.add(tailskid(ac, a, dark));
 
   // Markings (Smithsonian): blue shooting-star roundel, red "20", "Smith",
   // small black cross badges, red-white-blue tail stripes.

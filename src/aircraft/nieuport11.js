@@ -46,8 +46,8 @@ export const nieuport11 = {
     track: 1.6, // m (M) Davilla and Soltan
     wheelRadius: 0.33, // m (E)
     mainAhead: 0.08, // fraction of length (E)
-    tailAt: 0.62, // fraction of length (E)
-    groundAngle: 0.192, // rad (E)
+    tailAt: 0.638, // tailskid behind the centre of gravity, fraction of length (E): placed under the tail as on the drawing (S68)
+    groundAngle: 0.2915, // rad, three-point attitude, 16.7 degrees nose up (E): the ground line on two modern drawings (S68)
   },
   cockpit: {
     eyeBehind: 0.65, // m behind the centre of gravity (E)
@@ -61,6 +61,12 @@ export const nieuport11 = {
     tailSpan: 3.25, // tailplane span (M) Davilla and Soltan
     tailChord: 0.45, // tailplane depth (M) Davilla and Soltan: 0.45 m deep, 3.25 m across
     finHeight: 0.8, // balanced rudder; no fixed fin (E)
+    // Side view: [ahead of, above] the point where it touches the ground, after the drawing (S68).
+    tailskid: {
+      thickness: 0.05, // (E)
+      outline: [[0, 0], [0.1, 0.02], [0.35, 0.055], [0.64, 0.2], [0.64, 0.26], [0.34, 0.1], [0.1, 0.06], [0, 0.03]],
+      brace: [[0.3, 0.07], [0.16, 0.3]], // the post up to the fuselage's end
+    },
     fuselageDepth: 0.8, // (E)
     fuselageWidth: 0.62, // (E)
     cowlingDiameter: 1.0, // (E) round the 0.94 m engine

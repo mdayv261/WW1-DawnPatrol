@@ -7,7 +7,7 @@
 import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
-import { cockpitSpan, anchors, wingPlan, wingY, addSurfaces } from './layout.js';
+import { cockpitSpan, anchors, wingPlan, wingY, addSurfaces, tailskid } from './layout.js';
 import { gunMounts } from '../../weapons/mounts.js';
 import { COCKPITS } from '../../aircraft/cockpits.js';
 import { decking } from '../cockpit/parts.js';
@@ -112,9 +112,7 @@ export function createN11(ac) {
     group.add(P.wheel(a.wheelR, 0.1, P.lambert(0x1c1c1c), a.mainX, hubY, s * a.track / 2));
   }
   group.add(P.box(0.04, 0.04, a.track, dark, a.mainX, hubY, 0));
-  const skid = P.strut([a.tailEnd + 0.4, -0.02, 0], [a.tailX, a.tailY, 0], 0.05, 0.04, dark);
-  skid.userData.part = 'skid';
-  group.add(skid);
+  group.add(tailskid(ac, a, dark));
 
   // French roundels in six places (S60): the fuselage sides, the upper wing (its white left out,
   // the linen showing through) and under the lower wing.

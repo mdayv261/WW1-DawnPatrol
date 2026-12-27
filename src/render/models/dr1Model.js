@@ -7,7 +7,7 @@
 import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
-import { cockpitSpan, anchors, wingPlan, wingY, singleStrut, addSurfaces, addTailplane, addRudder } from './layout.js';
+import { cockpitSpan, anchors, wingPlan, wingY, singleStrut, addSurfaces, addTailplane, addRudder, tailskid } from './layout.js';
 
 const RED = 0xc4281c; // vermilion (NASM fabric from 425/17)
 const BLACK = 0x111111;
@@ -67,10 +67,7 @@ export function createDr1(ac) {
     group.add(P.wheel(a.wheelR, 0.1, P.lambert(0x1c1c1c), a.mainX, hubY, s * a.track / 2));
   }
   // A short curved tailskid, its lowest point where the physics has it touch the ground.
-  const skid = P.profile(v.tailskid.outline, v.tailskid.thickness, dark);
-  skid.position.set(a.tailX, a.tailY, 0);
-  skid.userData.part = 'skid';
-  group.add(skid);
+  group.add(tailskid(ac, a, dark));
 
   // Black crosses with a white border (cross style is an estimate).
   const CROSS_X = -0.255 * L; // between the cockpit and the front of the tailplane

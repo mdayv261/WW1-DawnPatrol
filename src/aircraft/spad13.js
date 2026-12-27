@@ -47,8 +47,8 @@ export const spad13 = {
     track: 1.492, // m, distance between the main wheels (M) 4 ft 10.75 in
     wheelRadius: 0.33, // m (E)
     mainAhead: 0.08, // main wheel contact ahead of the centre of gravity, fraction of length (E)
-    tailAt: 0.62, // tailskid behind the centre of gravity, fraction of length (E)
-    groundAngle: 0.192, // rad, three-point attitude, about 11 degrees nose up (E)
+    tailAt: 0.614, // tailskid behind the centre of gravity, fraction of length (E): placed under the tail as on the drawing (S67)
+    groundAngle: 0.2522, // rad, three-point attitude, 14.4 degrees nose up (E): the ground line on two modern drawings (S67)
   },
   // Pilot's eye, body axes from the centre of gravity (E). Rendering only.
   cockpit: {
@@ -62,6 +62,11 @@ export const spad13 = {
     tailSpan: 2.6, // tailplane span (E)
     tailChord: 0.7, // tailplane chord (E)
     finHeight: 0.8, // fin and rudder height (E)
+    // Side view: [ahead of, above] the point where it touches the ground, after the drawing (S67).
+    tailskid: {
+      thickness: 0.06, // (E)
+      outline: [[0, 0], [0.09, 0.02], [0.24, 0.34], [0.15, 0.38], [-0.02, 0.04]],
+    },
     fuselageDepth: 0.9, // greatest fuselage depth (E)
     fuselageWidth: 0.62, // greatest fuselage width (E)
     cowlingDiameter: 0.8, // engine cowling (E)

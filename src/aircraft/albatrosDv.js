@@ -48,8 +48,8 @@ export const albatrosDv = {
     track: 1.57, // m, distance between the main wheels (E) scaled from span
     wheelRadius: 0.33, // m (E)
     mainAhead: 0.08, // main wheel contact ahead of the centre of gravity, fraction of length (E)
-    tailAt: 0.62, // tailskid behind the centre of gravity, fraction of length (E)
-    groundAngle: 0.192, // rad, three-point attitude, about 11 degrees nose up (E)
+    tailAt: 0.603, // tailskid behind the centre of gravity, fraction of length (E): placed under the tail as on the drawing (S66)
+    groundAngle: 0.2353, // rad, three-point attitude, 13.5 degrees nose up (M): the line from the wheels to the skid on the official drawing (S66)
   },
   // Pilot's eye, body axes from the centre of gravity (E). Rendering only.
   cockpit: {
@@ -64,6 +64,12 @@ export const albatrosDv = {
     tailSpan: 3.0, // tailplane span (E)
     tailChord: 0.85, // tailplane chord (E)
     finHeight: 0.9, // fin and rudder height (E)
+    // Side view: [ahead of, above] the point where it touches the ground, after the drawing (S66).
+    tailskid: {
+      thickness: 0.06, // (E)
+      outline: [[0, 0], [0.06, 0], [0.93, 0.33], [0.91, 0.39], [-0.02, 0.06]],
+      brace: [[0.08, 0.06], [0, 0.5]], // the post up to the fuselage's end
+    },
     fuselageDepth: 1.0, // greatest fuselage depth (E)
     fuselageWidth: 0.7, // greatest fuselage width (E)
     cowlingDiameter: 0.78, // engine cowling (E)

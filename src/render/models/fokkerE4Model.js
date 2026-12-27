@@ -7,7 +7,7 @@
 import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
-import { cockpitSpan, anchors, wingPlan, wingY, addSurfaces } from './layout.js';
+import { cockpitSpan, anchors, wingPlan, wingY, addSurfaces, tailskid } from './layout.js';
 import { decking } from '../cockpit/parts.js';
 import { COCKPITS } from '../../aircraft/cockpits.js';
 import { gunMounts } from '../../weapons/mounts.js';
@@ -103,9 +103,7 @@ export function createE4(ac) {
     group.add(M.onSide(M.sectors(a.wheelR * 0.85, [RED, WHITE, BLACK]), s, a.mainX, hubY, a.track / 2 + 0.056));
   }
   group.add(P.box(0.04, 0.04, a.track, steel, a.mainX, hubY, 0));
-  const skid = P.strut([a.tailEnd + 0.5, 0.0, 0], [a.tailX, a.tailY, 0], 0.05, 0.04, dark);
-  skid.userData.part = 'skid';
-  group.add(skid);
+  group.add(tailskid(ac, a, dark));
 
   // 1915-style crosses (black cross pattee on a white square) on the fuselage, the wing, under the
   // wing and on the rudder; "OB" on the cowling (S54).

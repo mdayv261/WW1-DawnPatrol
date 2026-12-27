@@ -6,9 +6,15 @@ Read this at the start of every session.
 
 **Early War add-on (E1-E6): published 18 Oct 2026.**
 
+## Tailskids and tail-down angles to the drawings (D85), 27 Dec 2026
+
+**Done:** the Camel, SPAD, Albatros, Fokker E.IV and Nieuport sit at the angles on their drawings, on skids of the drawn shape. Take-offs and landings pass the same limits as before. **Left to do:** deploy the room server (protocol version 6) first, then push. Each needs the product owner's permission.
+
+**To test in the browser:** fly each aircraft from the ground. Raise the tail before pulling back on take-off, and land on the main wheels with the tail low.
+
 ## SPAD wing, Albatros panel, E.IV cockpit (D84), 27 Dec 2026
 
-**Done:** the SPAD's top wing is a slim bar in the cockpit view; the Albatros's small dials clear the rim, its compass is larger and its exhaust pipe is gone; the Fokker E.IV has the Albatros's cockpit and panel. Drawing only. **Left to do:** push to publish (needs the product owner's permission); the room server needs no update.
+**Done:** the SPAD's top wing is a slim bar in the cockpit view; the Albatros's small dials clear the rim, its compass is larger and its exhaust pipe is gone; the Fokker E.IV has the Albatros's cockpit and panel. Drawing only. **Left to do:** push to publish, together with D85 above.
 
 **To test in the browser:** Late War, fly the SPAD XIII and the Albatros D.V; Early War, fly the Fokker E.IV, with two guns and with Immelmann's three. Look ahead, up and to both sides.
 

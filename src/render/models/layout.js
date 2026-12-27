@@ -164,3 +164,14 @@ export function singleStrut(upper, lower, z, material, { chordwise = 0.12, thin 
     chordwise, thin, material,
   ));
 }
+
+// The tailskid from its side outline (visual.tailskid), its lowest point where the physics has it
+// touch the ground. `brace` is a thin post from the skid up to the end of the fuselage.
+export function tailskid(ac, a, material) {
+  const { outline, thickness, brace } = ac.visual.tailskid;
+  const skid = profile(outline, thickness, material);
+  if (brace) skid.add(strut([...brace[0], 0], [...brace[1], 0], 0.03, 0.03, material));
+  skid.position.set(a.tailX, a.tailY, 0);
+  skid.userData.part = 'skid';
+  return skid;
+}

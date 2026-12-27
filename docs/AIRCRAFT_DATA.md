@@ -92,6 +92,11 @@ All values are stored in SI units. The original figure and unit from the source 
 | S62 | Smithsonian NASM, Le Rhone Model C 9-cylinder rotary (A19200011000; also A19820090000): 80 hp at 1,200 rpm, 105 x 140 mm, 10.9 L, 109 kg (115 kg for the second engine); and Australian War Memorial C111373, Le Rhône 9C: 80 hp at 1,200 rpm, 11 L, diameter 940 mm | https://si.edu/object/le-rhone-model-c-9-cylinder-rotary-engine:nasm_A19200011000 and https://www.awm.gov.au/collection/C111373 | Museum records, original engines (Smithsonian read through search-result summaries only, the page blocks automated reading) |
 | S63 | Heugh Battery Museum, .303 Lewis Gun 1914 Pattern Mk I record: 500-600 rounds a minute, 47- or 97-round magazine | https://museumdata.uk/objects/6d361fb8-3764-34c8-a32a-fa0551350199 | Museum record |
 | S64 | Air Technical Services (British), General Arrangement of the Fokker Triplane, scale 3/4 in to 1 ft; Imperial War Museum, Q 68990 | https://www.historyofwar.org/Pictures/pictures_fokker_drI_plans.html | Dimensioned wartime drawing (reproduced on a web page); written sizes read directly, other points measured off it against them |
+| S65 | The Sopwith Aviation Co. Ltd., drawing D.2035, "Sopwith Camel F.1, Single-Seat Biplane, 130 H.P. Clerget", issued 16 July 1918; BAE Systems Heritage | https://www.baesystems.com/heritage/page/sopwith-camel | Maker's dimensioned drawing; the written sizes give the scale, other points measured off it |
+| S66 | "Albatros Kampf-Einsitzer D V", official type-description (Baubeschreibung) drawing for Idflieg | https://en.wikipedia.org/wiki/File:Albatros_D.V_dwg.jpg | Official dimensioned drawing (small scan; some handwriting is unreadable) |
+| S67 | M. Digmayer, SPAD S.13 early, and a second unsigned three-view, on flyingmachines.ru | https://flyingmachines.ru/Site2/Crafts/Craft25468.htm | Modern drawings, not official |
+| S68 | I. Stair, Nieuport Types 11 and 16 (Albatros Productions, 1993), and a second unsigned three-view, on flyingmachines.ru | https://flyingmachines.ru/Site2/Crafts/Craft25458.htm | Modern drawings, not official |
+| S69 | M. Digmayer, Fokker E.IV, and a second unsigned three-view, on flyingmachines.ru | https://flyingmachines.ru/Site2/Crafts/Craft25489.htm | Modern drawings, not official |
 
 Transcriptions on flyingmachines.ru reproduce the named books' tables; values from them are rated medium because the transcription itself was not checked against the printed book.
 
@@ -148,8 +153,10 @@ AIAA Paper 2005-119 (Eberhardt, Museum of Flight WWI fighters; full text not acc
 | Wheel track (`gear.track`) | 1.422 | m | 4 ft 8 in | S36 | medium | Distance between the main wheels. |
 | Wheel radius (`gear.wheelRadius`) | 0.33 | m | — | ASSUMPTION | estimate | Not found. Typical of the roughly 700 mm wheels of WWI fighters; only affects the drawn wheels. |
 | Main wheel contact ahead of the CG (`gear.mainAhead`) | 0.08 | fraction of length | — | ASSUMPTION | estimate | Not found. Places the wheel contact about 18 degrees ahead of the CG in the level attitude, the usual tail-dragger layout; less would nose over too easily, more would make lifting the tail hard. |
-| Tailskid behind the CG (`gear.tailAt`) | 0.62 | fraction of length | — | ASSUMPTION | estimate | Not found. The skid sits near the tail post; matches the drawn model. |
-| Three-point ground attitude (`gear.groundAngle`) | 0.192 | rad | about 11 degrees | ASSUMPTION | estimate | Not found. Typical nose-up angle of a WWI tail-dragger at rest. |
+| Tailskid behind the CG (`gear.tailAt`) | 0.65 | fraction of length | — | ASSUMPTION | estimate | Placed under the end of the fuselage as on S65. It cannot match exactly, because the model's wheels stand further behind the nose than the real ones. |
+| Three-point ground attitude (`gear.groundAngle`) | 0.2686 | rad | about 15.4 degrees | S65 | medium | Measured off the maker's drawing: the ground line drawn from the wheels to the tailskid. Was 11 degrees, an estimate (D85). |
+| Tailskid width (`visual.tailskid.thickness`) | 0.05 | m | — | ASSUMPTION | estimate | The drawing's side view does not show its width. |
+| Tailskid outline (`visual.tailskid.outline`) | 5 points | m | — | ASSUMPTION | estimate | Side shape after S65, adjusted to reach the model's fuselage. |
 | Pilot's eye behind the CG (`cockpit.eyeBehind`) | 0.72 | m | — | ASSUMPTION | estimate | Not found. Was 0.63 (about 11% of the length); moved back in Phase 6 when the guns and eye were raised, so the whole instrument board stays in view below the guns while the upper wing still fills the top of the view. Camera, 3D cockpit and the pilot's hit box. |
 | Pilot's eye above the CG (`cockpit.eyeAbove`) | 0.76 | m | — | ASSUMPTION | estimate | Not found. A little above the top of the guns (their centre line is `guns.muzzleY`), because the pilot aimed by sighting along them through the ring sight. Camera and 3D cockpit only. Was 0.6 before the 3D cockpit (Phase 6), then 0.7; raised with the guns. |
 | Wing chord (`visual.chord`) | 1.37 | m | 4 ft 6 in | S32, S37 | medium | Both wings. S37 (Flight, 1918, quoted on the page) gives 1.37 m. |
@@ -213,8 +220,10 @@ AIAA Paper 2005-119 (Eberhardt, Museum of Flight WWI fighters; full text not acc
 | Wheel track (`gear.track`) | 1.492 | m | 4 ft 10.75 in | S17 | medium | Distance between the main wheels. |
 | Wheel radius (`gear.wheelRadius`) | 0.33 | m | — | ASSUMPTION | estimate | Not found. Typical of the roughly 700 mm wheels of WWI fighters; only affects the drawn wheels. |
 | Main wheel contact ahead of the CG (`gear.mainAhead`) | 0.08 | fraction of length | — | ASSUMPTION | estimate | Not found. Places the wheel contact about 18 degrees ahead of the CG in the level attitude, the usual tail-dragger layout; less would nose over too easily, more would make lifting the tail hard. |
-| Tailskid behind the CG (`gear.tailAt`) | 0.62 | fraction of length | — | ASSUMPTION | estimate | Not found. The skid sits near the tail post; matches the drawn model. |
-| Three-point ground attitude (`gear.groundAngle`) | 0.192 | rad | about 11 degrees | ASSUMPTION | estimate | Not found. Typical nose-up angle of a WWI tail-dragger at rest. |
+| Tailskid behind the CG (`gear.tailAt`) | 0.614 | fraction of length | — | ASSUMPTION | estimate | Placed under the end of the fuselage as on S67. It cannot match exactly, because the model's wheels stand further behind the nose than the real ones. |
+| Three-point ground attitude (`gear.groundAngle`) | 0.2522 | rad | about 14.5 degrees | ASSUMPTION | estimate | S67: measured off two modern drawings that agree (14.4 and 14.5 degrees). No official drawing was found. Was 11 degrees, an estimate (D85). |
+| Tailskid width (`visual.tailskid.thickness`) | 0.06 | m | — | ASSUMPTION | estimate | The drawing's side view does not show its width. |
+| Tailskid outline (`visual.tailskid.outline`) | 5 points | m | — | ASSUMPTION | estimate | Side shape after S67, adjusted to reach the model's fuselage. |
 | Pilot's eye behind the CG (`cockpit.eyeBehind`) | 0.69 | m | — | ASSUMPTION | estimate | Not found. About 11% of the length behind the CG; used only to place the cockpit camera. |
 | Pilot's eye above the CG (`cockpit.eyeAbove`) | 0.64 | m | — | ASSUMPTION | estimate | Not found. A little above the top of the guns (their centre line is `guns.muzzleY`), because the pilot aimed by sighting along them through the ring sight. Camera and 3D cockpit only. Was 0.6 before the 3D cockpit (Phase 6). |
 | Wing chord (`visual.chord`) | 1.4 | m | 1.400 m | S17 | medium | Both wings, from the McCook Field test aircraft (S17). |
@@ -347,8 +356,11 @@ Dimensions and weights come from the Smithsonian's original D.Va (D.7161/17), wh
 | Wheel track (`gear.track`) | 1.57 | m | — | ASSUMPTION | estimate | Not found. Scaled from the span with the average track/span ratio of the Camel and SPAD (0.174). |
 | Wheel radius (`gear.wheelRadius`) | 0.33 | m | — | ASSUMPTION | estimate | Not found. Typical of the roughly 700 mm wheels of WWI fighters; only affects the drawn wheels. |
 | Main wheel contact ahead of the CG (`gear.mainAhead`) | 0.08 | fraction of length | — | ASSUMPTION | estimate | Not found. Places the wheel contact about 18 degrees ahead of the CG in the level attitude, the usual tail-dragger layout; less would nose over too easily, more would make lifting the tail hard. |
-| Tailskid behind the CG (`gear.tailAt`) | 0.62 | fraction of length | — | ASSUMPTION | estimate | Not found. The skid sits near the tail post; matches the drawn model. |
-| Three-point ground attitude (`gear.groundAngle`) | 0.192 | rad | about 11 degrees | ASSUMPTION | estimate | Not found. Typical nose-up angle of a WWI tail-dragger at rest. |
+| Tailskid behind the CG (`gear.tailAt`) | 0.603 | fraction of length | — | ASSUMPTION | estimate | Placed under the end of the fuselage as on S66. It cannot match exactly, because the model's wheels stand further behind the nose than the real ones. |
+| Three-point ground attitude (`gear.groundAngle`) | 0.2353 | rad | about 13.5 degrees | S66 | medium | Measured off the official drawing: the line from the wheels to the skid. Its handwritten angle (12 or 13 degrees) is too faint to rely on. Was 11 degrees, an estimate (D85). |
+| Tailskid width (`visual.tailskid.thickness`) | 0.06 | m | — | ASSUMPTION | estimate | The drawing's side view does not show its width. |
+| Tailskid outline (`visual.tailskid.outline`) | 5 points | m | — | ASSUMPTION | estimate | Side shape after S66, adjusted to reach the model's fuselage. |
+| Tailskid post (`visual.tailskid.brace`) | 2 points | m | — | ASSUMPTION | estimate | The post from the skid up to the end of the fuselage, after S66. |
 | Pilot's eye behind the CG (`cockpit.eyeBehind`) | 0.8 | m | — | ASSUMPTION | estimate | Not found. About 11% of the length behind the CG; used only to place the cockpit camera. |
 | Pilot's eye above the CG (`cockpit.eyeAbove`) | 0.64 | m | — | ASSUMPTION | estimate | Not found. A little above the top of the guns (their centre line is `guns.muzzleY`), because the pilot aimed by sighting along them through the ring sight. Camera and 3D cockpit only. Was 0.6 before the 3D cockpit (Phase 6). |
 | Upper wing chord (`visual.chord`) | 1.49 | m | 1.49 m (D.Va) | S25 | medium | Herris: 1.5 m for the D.V and 1.49 m for the D.Va; the D.Va figure is used, as the dimensions follow the Smithsonian D.Va (S3). |
@@ -407,8 +419,11 @@ Early War (phase E1, 18 Oct 2026). No E.IV survives, and no museum record of the
 | Wheel track (`gear.track`) | 1.74 | m | — | ASSUMPTION | estimate | Not found. Scaled from the span with the Camel and SPAD's track/span ratio (0.174), as for the Dr.I. |
 | Wheel radius (`gear.wheelRadius`) | 0.33 | m | — | ASSUMPTION | estimate | Not found. Typical of the roughly 700 mm wheels of WWI fighters; only affects the drawn wheels. |
 | Main wheel contact ahead of the CG (`gear.mainAhead`) | 0.08 | fraction of length | — | ASSUMPTION | estimate | Not found. The usual tail-dragger layout, as for the other aircraft. |
-| Tailskid behind the CG (`gear.tailAt`) | 0.62 | fraction of length | — | ASSUMPTION | estimate | Not found. The skid near the tail post, as for the other aircraft. |
-| Three-point ground attitude (`gear.groundAngle`) | 0.192 | rad | about 11 degrees | ASSUMPTION | estimate | Not found. Typical nose-up angle of a WWI tail-dragger at rest, as for the other aircraft. |
+| Tailskid behind the CG (`gear.tailAt`) | 0.66 | fraction of length | — | ASSUMPTION | estimate | Placed under the end of the fuselage as on S69. It cannot match exactly, because the model's wheels stand further behind the nose than the real ones. |
+| Three-point ground attitude (`gear.groundAngle`) | 0.1885 | rad | about 10.8 degrees | ASSUMPTION | estimate | S69: between two modern drawings that disagree (9.3 and 12 degrees). No official drawing was found. Was 11 degrees, an estimate (D85). |
+| Tailskid width (`visual.tailskid.thickness`) | 0.05 | m | — | ASSUMPTION | estimate | The drawing's side view does not show its width. |
+| Tailskid outline (`visual.tailskid.outline`) | 6 points | m | — | ASSUMPTION | estimate | Side shape after S69, adjusted to reach the model's fuselage. |
+| Tailskid post (`visual.tailskid.brace`) | 2 points | m | — | ASSUMPTION | estimate | The post from the skid up to the end of the fuselage, after S69. |
 | Pilot's eye behind the CG (`cockpit.eyeBehind`) | 1.0 | m | — | ASSUMPTION | estimate | Not found. The cockpit sits behind the wing's trailing edge; camera and cockpit only. |
 | Pilot's eye above the CG (`cockpit.eyeAbove`) | 0.75 | m | — | ASSUMPTION | estimate | Not found. A little above the guns, so the pilot sights along them; camera and cockpit only. |
 | Wing chord (`visual.chord`) | 1.81 | m | 1.81 m | S54 | medium | Herris and Scott. |
@@ -482,8 +497,11 @@ Early War (phase E1, 18 Oct 2026). The figures come from reference books read th
 | Wheel track (`gear.track`) | 1.6 | m | 1.60 m | S58 | medium | Davilla and Soltan. |
 | Wheel radius (`gear.wheelRadius`) | 0.33 | m | — | ASSUMPTION | estimate | Not found. Typical of the roughly 700 mm wheels of WWI fighters; only affects the drawn wheels. |
 | Main wheel contact ahead of the CG (`gear.mainAhead`) | 0.08 | fraction of length | — | ASSUMPTION | estimate | Not found. The usual tail-dragger layout, as for the other aircraft. |
-| Tailskid behind the CG (`gear.tailAt`) | 0.62 | fraction of length | — | ASSUMPTION | estimate | Not found. The skid near the tail post, as for the other aircraft. |
-| Three-point ground attitude (`gear.groundAngle`) | 0.192 | rad | about 11 degrees | ASSUMPTION | estimate | Not found. Typical nose-up angle of a WWI tail-dragger at rest, as for the other aircraft. |
+| Tailskid behind the CG (`gear.tailAt`) | 0.638 | fraction of length | — | ASSUMPTION | estimate | Placed under the end of the fuselage as on S68. It cannot match exactly, because the model's wheels stand further behind the nose than the real ones. |
+| Three-point ground attitude (`gear.groundAngle`) | 0.2915 | rad | about 16.7 degrees | ASSUMPTION | estimate | S68: measured off two modern drawings that agree (16.6 and 16.8 degrees); a simpler third gives about 14. No official drawing was found. Was 11 degrees, an estimate (D85). |
+| Tailskid width (`visual.tailskid.thickness`) | 0.05 | m | — | ASSUMPTION | estimate | The drawing's side view does not show its width. |
+| Tailskid outline (`visual.tailskid.outline`) | 8 points | m | — | ASSUMPTION | estimate | Side shape after S68, adjusted to reach the model's fuselage. |
+| Tailskid post (`visual.tailskid.brace`) | 2 points | m | — | ASSUMPTION | estimate | The post from the skid up to the end of the fuselage, after S68. |
 | Pilot's eye behind the CG (`cockpit.eyeBehind`) | 0.65 | m | — | ASSUMPTION | estimate | Not found. Under the trailing edge of the upper wing; camera and cockpit only. |
 | Pilot's eye above the CG (`cockpit.eyeAbove`) | 0.65 | m | — | ASSUMPTION | estimate | Not found. A seated pilot's eye above the small fuselage; camera and cockpit only. |
 | Wing chord (`visual.chord`) | 1.2 | m | 1.20 m | S58 | medium | Upper wing. |
