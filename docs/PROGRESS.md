@@ -2,7 +2,7 @@
 
 Read this at the start of every session.
 
-## Current status: Phases 0-7, the Pilot Roll Call, the multiplayer add-on (M1-M6) and the Early War add-on (E1-E6) are done and published at https://mdayv261.github.io/WW1-DawnPatrol/ (deployed automatically on each push to main after the tests pass). The room server runs on Cloudflare (https://dawn-patrol-mp.dawn-patrol-mp-server.workers.dev, free plan, protocol version 4), which also serves a test copy of the game. Pushing to GitHub and deploying to Cloudflare need the product owner's permission each time.
+## Current status: Phases 0-7, the Pilot Roll Call, the multiplayer add-on (M1-M6) and the Early War add-on (E1-E6) are done and published at https://mdayv261.github.io/WW1-DawnPatrol/ (deployed automatically on each push to main after the tests pass). The room server runs on Cloudflare (https://dawn-patrol-mp.dawn-patrol-mp-server.workers.dev, free plan, protocol version 5), which also serves a test copy of the game. Pushing to GitHub and deploying to Cloudflare need the product owner's permission each time.
 
 **Early War add-on (E1-E6): published 18 Oct 2026.**
 
@@ -10,7 +10,7 @@ Read this at the start of every session.
 
 **Done:** the Dr.I has its real triangular tailplane, nearly round rudder, true length and short tailskid. Its stance, gun muzzles, crash points and hit boxes match. Compass cards are black with white figures (20% larger) and marks. The auto-rudder holds every aircraft straighter on take-off. Speeds and climb (`npm run validate`) are unchanged, and so are the other five aircraft's shapes. `mp:smoke` passed against a local room server on protocol version 5. Frame render about 3-6 ms in the cockpit and 2-4 ms outside, the same as before (CPU and GPU, 1280x760, Medium).
 
-**Not published.** It needs the product owner's permission for two steps, in this order: the room server (`mp:testcopy`, then `mp:deploy`), then the push. Until both are done, live multiplayer stays on version 4.
+**Published 27 Dec 2026** (0bde424): the room server first (version 677b18ba, `/health` reports version 5), then the push; GitHub run 52086064011 built, tested and deployed it. `mp:smoke` passed against the live server, and the live game contains the new Dr.I.
 
 **To test in the browser:** fly the Dr.I from the airfield. From outside, look at the tail and at how steeply it sits. Take off with and without auto-rudder. Land with a little power, and bring the stick fully back as it slows. In the cockpit, check the compass.
 
