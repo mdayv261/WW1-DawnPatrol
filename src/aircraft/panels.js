@@ -76,7 +76,7 @@ export const PANELS = {
       { kind: 'tachometer', x: 0.5, y: 0.5, r: 0.4 }, // (E) not described, but every rotary-engined fighter had one
       { kind: 'fuelGauge', mount: 'free', at: [-0.3, 0.6, 0], radius: 0.045 }, // between the guns (S54)
       { kind: 'altimeter', mount: 'free', at: [-0.95, 0.32, -0.27], radius: 0.05, turn: 5000 }, // port side of the cockpit (S54)
-      { kind: 'airspeed', mount: 'free', at: [-0.25, 0.26, -0.75], radius: 0.06 }, // on the port wing root (S54)
+      { kind: 'airspeed', mount: 'free', at: [-0.25, 0.56, -0.75], radius: 0.06 }, // standing on top of the port wing root (S54); the wing's upper surface is at 0.48
     ],
   },
   // Nieuport 11: no source describes its instruments. French dials as on the SPAD (estimates).

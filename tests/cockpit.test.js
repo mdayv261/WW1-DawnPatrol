@@ -314,17 +314,14 @@ describe("the Fokker E.IV's wing", () => {
   cockpit.group.updateMatrixWorld(true);
   model.group.traverse((o) => { if (o.isMesh && o.userData.part === 'wing') wings.push(o); });
 
-  it('is two panels fixed to the fuselage sides: none of it is between the pilot and the dials in the cockpit', () => {
+  it('is two panels fixed to the fuselage sides: none of it is between the pilot and any dial', () => {
     const { x, y, z } = eyePosition(e4);
     const eye = new Vector3(x, y, z ?? 0);
     const gauges = [];
     cockpit.group.traverse((o) => { if (o.name === 'gauge') gauges.push(o); });
     expect(wings).toHaveLength(1);
     expect(gauges).toHaveLength(PANELS.e4.instruments.length);
-    // Not the airspeed indicator out on the port wing: it is placed too low, under the wing (docs/PROGRESS.md, known issues).
-    const inCockpit = gauges.filter((g) => Math.abs(bounds(g).getCenter(new Vector3()).z) < e4.visual.fuselageWidth / 2);
-    expect(inCockpit).toHaveLength(3);
-    for (const g of inCockpit) {
+    for (const g of gauges) {
       const b = bounds(g);
       const c = b.getCenter(new Vector3());
       // The middle of the dial, and near its top, bottom and sides.
@@ -334,6 +331,24 @@ describe("the Fokker E.IV's wing", () => {
         expect(ray.intersectObjects(wings, false), `dial at ${c.toArray().map((v) => v.toFixed(2))}`).toHaveLength(0);
       }
     }
+  });
+
+  it('the airspeed indicator stands on top of the port wing root, in plain sight', () => {
+    const i = PANELS.e4.instruments.find((d) => d.kind === 'airspeed');
+    const [x, y, z] = i.at;
+    const top = new Raycaster(new Vector3(x, 2, z), new Vector3(0, -1, 0)).intersectObjects(wings, false)[0].point.y;
+    expect(y - i.radius).toBeGreaterThan(top); // above the wing
+    expect(y - i.radius).toBeLessThan(top + 0.04); // and close to it
+    // Nothing else solid in the way: the parts shown in the cockpit view.
+    const solid = [];
+    const hidden = new Set(model.hideInCockpit);
+    const add = (o) => { if (!hidden.has(o)) { if (o.isMesh && !o.material.transparent) solid.push(o); o.children.forEach(add); } };
+    add(model.group);
+    add(cockpit.group);
+    const e = eyePosition(e4);
+    const eye = new Vector3(e.x, e.y, e.z ?? 0);
+    const to = new Vector3(x, y, z).sub(eye);
+    expect(new Raycaster(eye, to.clone().normalize(), 0, to.length() - 0.08).intersectObjects(solid, false)).toHaveLength(0);
   });
 
   it('leaves no gap at the roots: each panel starts inside the fuselage, at the height of the wing', () => {

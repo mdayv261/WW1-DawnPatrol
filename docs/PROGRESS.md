@@ -10,11 +10,11 @@ Read this at the start of every session.
 
 **Done:** the E.IV's wing was drawn as one slab through the cockpit and hid the lower half of the rev counter. It is now two panels that meet the fuselage sides. Drawing only: flight, damage and hit boxes are unchanged. New tests check that the wing hides none of the dials in the cockpit and leaves no gap at the roots.
 
-**Left to do:** push to publish (needs the product owner's permission). The room server needs no update.
+**Published 27 Dec 2026** (a7d8ff1). The room server needed no update.
 
-**Known issue:** the E.IV's airspeed indicator, meant to be on the port wing root (S54), is placed under the wing (centre at 0.26 m, the wing at 0.45 m), so the pilot cannot see it. It was like this before.
+**Then the airspeed indicator:** it was placed under the wing (centre at 0.26 m, the wing at 0.45 m), so the pilot could not see it. It now stands on top of the port wing root, at 0.56 m, where S54 puts it. The tests now cover every E.IV dial. **Left to do:** push to publish (needs the product owner's permission).
 
-**To test in the browser:** Early War, fly the Fokker E.IV and look down in the cockpit: the whole rev counter should show. From outside, the wing should meet the fuselage with no gap.
+**To test in the browser:** Early War, fly the Fokker E.IV and look down in the cockpit: the whole rev counter should show. Look left: the airspeed indicator is on the wing. From outside, the wing should meet the fuselage with no gap.
 
 ## Early War E6: published (D78)
 
