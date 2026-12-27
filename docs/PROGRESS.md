@@ -6,6 +6,12 @@ Read this at the start of every session.
 
 **Early War add-on (E1-E6): published 18 Oct 2026.**
 
+## Nieuport 11 with the Camel's cockpit (D82), 27 Dec 2026
+
+**Done:** the Nieuport 11 has the Camel's cockpit and instrument panel, without the nose guns, and its metal nose runs smoothly into the cowling. Drawing only. Frame render 4-5 ms in the cockpit (CPU and GPU, 1280x760, Medium). **Left to do:** push to publish (needs the product owner's permission); the room server needs no update.
+
+**To test in the browser:** Early War, fly the Nieuport 11. The cockpit should look like the Camel's, with a clear metal nose ahead. From outside, the nose should meet the cowling smoothly.
+
 ## Fokker Dr.I to a dimensioned drawing, and black compass cards (D80), 27 Dec 2026
 
 **Done:** the Dr.I has its real triangular tailplane, nearly round rudder, true length and short tailskid. Its stance, gun muzzles, crash points and hit boxes match. Compass cards are black with white figures (20% larger) and marks. The auto-rudder holds every aircraft straighter on take-off. Speeds and climb (`npm run validate`) are unchanged, and so are the other five aircraft's shapes. `mp:smoke` passed against a local room server on protocol version 5. Frame render about 3-6 ms in the cockpit and 2-4 ms outside, the same as before (CPU and GPU, 1280x760, Medium).
@@ -14,7 +20,7 @@ Read this at the start of every session.
 
 **To test in the browser:** fly the Dr.I from the airfield. From outside, look at the tail and at how steeply it sits. Take off with and without auto-rudder. Land with a little power, and bring the stick fully back as it slows. In the cockpit, check the compass.
 
-**Then the blank outside view (D81):** on Medium and High quality the outside view, and the picture behind the menu, could show only sky and clouds until the cockpit view had been shown once. The cockpit shadow map is now drawn once at the start in any view. Frame render 2-3 ms, unchanged. **Left to do:** push to publish (needs the product owner's permission); the room server needs no update.
+**Then the blank outside view (D81):** on Medium and High quality the outside view, and the picture behind the menu, could show only sky and clouds until the cockpit view had been shown once. The cockpit shadow map is now drawn once at the start in any view. Frame render 2-3 ms, unchanged. **Published 27 Dec 2026** (b35113a).
 
 **To test in the browser:** open the game with graphics on Medium or High. The airfield should show behind the menu, and the outside view should show the ground and aircraft straight away.
 

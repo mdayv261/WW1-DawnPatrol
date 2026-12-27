@@ -2,7 +2,7 @@
 // environment.js), with the code-made textures from textures.js. Outside a browser (the tests)
 // they are plain colours.
 
-import { MeshStandardMaterial, DoubleSide, FrontSide } from 'three';
+import { MeshLambertMaterial, MeshStandardMaterial, DoubleSide, FrontSide } from 'three';
 import { patternTextures } from './textures.js';
 
 function standard(colour, { pattern = null, options = {}, roughness = 0.7, metalness = 0, bump = 0.002, side = FrontSide, ...extra } = {}) {
@@ -32,7 +32,8 @@ export function cockpitMaterials(style) {
       ? standard(style.frameColour, { pattern: 'paint', options: { colour: style.frameColour }, roughness: 0.6, metalness: 0.3, vertexColors: true })
       : standard(0x8a5a30, { pattern: 'wood', roughness: 0.5, bump: 0.001, vertexColors: true }),
     floor: standard(0x5a3d22, { pattern: 'plywood', options: { light: 0x6a4a2a, dark: 0x3e2a16 }, roughness: 0.8, vertexColors: true }),
-    decking: standard(style.decking, { pattern: style.deckingPattern ?? 'linen', options: { colour: style.decking }, roughness: style.deckingGloss ? 0.32 : 0.75, metalness: style.deckingGloss ? 0.25 : 0, bump: 0.0008 }),
+    // 'bare': plain sheet metal in the finish of the aircraft's model, so that it runs into the cowling (the Nieuport)
+    decking: style.deckingPattern === 'bare' ? new MeshLambertMaterial({ color: style.decking }) : standard(style.decking, { pattern: style.deckingPattern ?? 'linen', options: { colour: style.decking }, roughness: style.deckingGloss ? 0.32 : 0.75, metalness: style.deckingGloss ? 0.25 : 0, bump: 0.0008 }),
     bulkhead: standard(style.bulkhead ?? 0x3a3d40, { pattern: 'paint', options: { colour: style.bulkhead ?? 0x3a3d40 }, roughness: 0.5, metalness: 0.5 }),
     paintedSteel: standard(style.frameColour ?? 0x9aa3a8, { pattern: 'paint', options: { colour: style.frameColour ?? 0x9aa3a8 }, roughness: 0.45, metalness: 0.3 }),
     gunmetal: standard(0x2b2d30, { pattern: 'gunmetal', roughness: 0.42, metalness: 0.85, bump: 0.0008 }),
@@ -52,6 +53,7 @@ export function cockpitMaterials(style) {
 // Give every material in the set the sky picture to reflect (null removes it).
 export function setEnvironment(materials, envMap) {
   for (const mat of Object.values(materials)) {
+    if (!mat.isMeshStandardMaterial) continue;
     mat.envMap = envMap;
     mat.envMapIntensity = 0.8;
     mat.needsUpdate = true;

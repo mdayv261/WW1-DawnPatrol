@@ -5,11 +5,12 @@ import { PATTERNS } from '../src/render/cockpit/textures.js';
 import { createCockpit, eyePosition } from '../src/render/cockpit.js';
 import { createAircraftMesh, setUpperWingChord } from '../src/render/aircraftMesh.js';
 import { wingPlan, wingY } from '../src/render/models/layout.js';
-import { archHeight, rimHalfWidth } from '../src/render/cockpit/parts.js';
+import { archHeight, fuselageTop, rimHalfWidth } from '../src/render/cockpit/parts.js';
 import { createInstrumentPanel } from '../src/ui/instrumentPanel.js';
 import { triangleCount, fuselageAt } from '../src/render/models/parts.js';
 import { COCKPITS } from '../src/aircraft/cockpits.js';
 import { PANELS } from '../src/aircraft/panels.js';
+import { noseX } from '../src/aircraft/shape.js';
 import { AIRCRAFT_LIST, ALL_AIRCRAFT } from '../src/aircraft/index.js';
 
 // The 3D cockpits (Phase 6): rendering only, so these are geometry checks, run without a browser.
@@ -246,10 +247,10 @@ describe('gun heights', () => {
   });
 });
 
-describe('narrow brown rims that arch over the front of the cockpit (all four aircraft)', () => {
-  for (const id of ['camel', 'spad13', 'dr1', 'albatros']) {
+describe('narrow brown rims that arch over the front of the cockpit', () => {
+  for (const id of ['camel', 'spad13', 'dr1', 'albatros', 'n11']) {
     it(`${id}: clears the tops of every dial below it, and there is no crash pad`, () => {
-      const ac = AIRCRAFT_LIST.find((a) => a.id === id);
+      const ac = ALL_AIRCRAFT.find((a) => a.id === id);
       const { model } = build(ac);
       const c = COCKPITS[id];
       const [pw, ph] = PANELS[id].size;
@@ -267,6 +268,7 @@ describe('narrow brown rims that arch over the front of the cockpit (all four ai
       expect(c.opening.frontArch + c.opening.rimRadius).toBeLessThan(ac.cockpit.eyeAbove); // below the line of sight
       // Where it runs under the gun breeches (front to back they overlap: the Dr.I), it passes beneath them.
       const { muzzleY, muzzleZ, type } = ac.guns;
+      if (type === 'lewis') return; // up on the wing
       const receiverBottom = muzzleY - (type === 'lmg0815' ? 0.06 : 0.055);
       if (c.opening.front + c.opening.rimRadius > c.breechX - 0.0205) { // the rear plate's back face (parts.js gun())
         expect(archHeight(model.stations, c.opening, Math.min(muzzleZ, c.opening.halfWidth)) + c.opening.rimRadius).toBeLessThan(receiverBottom);
@@ -278,6 +280,46 @@ describe('narrow brown rims that arch over the front of the cockpit (all four ai
   }
 });
 
+
+describe("the Nieuport 11 has the Camel's cockpit, blended into its own nose", () => {
+  const n11 = ALL_AIRCRAFT.find((a) => a.id === 'n11');
+  const camel = ALL_AIRCRAFT.find((a) => a.id === 'camel');
+  const [n, c] = [COCKPITS.n11, COCKPITS.camel];
+
+  it('has the same instruments, with the same dials, and no Vickers guns', () => {
+    expect(PANELS.n11).toBe(PANELS.camel);
+    expect(n11.instruments).toEqual(camel.instruments);
+    expect(n.style).toMatchObject({ leather: c.style.leather, plywood: c.style.plywood, bezel: c.style.bezel, wallColour: c.style.wallColour });
+    expect(n11.guns.type).toBe('lewis');
+    expect(n.decking.hump).toBeNull();
+  });
+
+  it("sits where the Camel's does, seen from the eye", () => {
+    const dx = camel.cockpit.eyeBehind - n11.cockpit.eyeBehind;
+    const dy = n11.cockpit.eyeAbove - camel.cockpit.eyeAbove;
+    for (const k of ['back', 'front']) expect(n.opening[k] - c.opening[k]).toBeCloseTo(dx, 6);
+    expect(n.opening.frontArch - c.opening.frontArch).toBeCloseTo(dy, 6);
+    expect(n.panel.x - c.panel.x).toBeCloseTo(dx, 6);
+    expect(n.panel.topY - c.panel.topY).toBeCloseTo(dy, 6);
+    expect(n.stick.x - c.stick.x).toBeCloseTo(dx, 6);
+    expect(n.throttle.y - c.throttle.y).toBeCloseTo(dy, 6);
+    expect(n.sight.ringX - c.sight.ringX).toBeCloseTo(dx, 6);
+  });
+
+  it('its metal deck rises smoothly into the cowling, below the line of sight', () => {
+    const { model } = build(n11);
+    const cowlTop = 0.02 + (n11.visual.cowlingDiameter / 2) * 0.95;
+    expect(n.decking.to).toBeGreaterThan(noseX(n11) - 0.41); // the cowling's rear edge
+    expect(Math.abs(fuselageTop(model.stations, n.decking.to, 0) - cowlTop)).toBeLessThan(0.01);
+    let last = fuselageTop(model.stations, n.panel.x, 0);
+    for (let x = n.panel.x; x <= n.decking.to; x += 0.05) {
+      const y = fuselageTop(model.stations, x, 0);
+      expect(Math.abs(y - last)).toBeLessThan(0.012); // no step
+      expect(y).toBeLessThan(n11.cockpit.eyeAbove - 0.1);
+      last = y;
+    }
+  });
+});
 
 describe('wing undersides', () => {
   it("the Camel's upper wing is cream all over underneath and brown on top (no blending between them)", () => {

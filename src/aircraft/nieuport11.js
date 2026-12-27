@@ -7,7 +7,7 @@ export const nieuport11 = {
   name: 'Nieuport 11',
   side: 'Allied',
   era: 'early', // 1916 (Early War)
-  instruments: { speed: 'kmh', altitude: 'm' }, // French instruments
+  instruments: { speed: 'mph', altitude: 'ft' }, // the Camel's panel (product owner)
   wings: 2,
   geometry: {
     wingspan: 7.52, // m, upper wing (H)

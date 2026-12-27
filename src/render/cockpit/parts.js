@@ -203,9 +203,7 @@ export function deckHeight(stations, x, z, hump) {
 
 // The top of the fuselage ahead of the opening, following the fuselage's own shape, with the
 // Camel's hump over the gun breeches (`hump`: { height, halfWidth }).
-export function decking(stations, from, to, halfWidth, hump, material) {
-  const rows = 14;
-  const cols = 16;
+export function decking(stations, from, to, halfWidth, hump, material, rows = 14, cols = 16) {
   const pos = [];
   const uv = [];
   for (let i = 0; i <= rows; i++) {

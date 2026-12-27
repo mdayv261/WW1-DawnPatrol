@@ -79,17 +79,9 @@ export const PANELS = {
       { kind: 'airspeed', mount: 'free', at: [-0.25, 0.56, -0.75], radius: 0.06 }, // standing on top of the port wing root (S54); the wing's upper surface is at 0.48
     ],
   },
-  // Nieuport 11: no source describes its instruments. French dials as on the SPAD (estimates).
-  n11: {
-    style: 'french',
-    size: [0.34, 0.15], // (E)
-    instruments: [
-      { kind: 'tachometer', x: 0.3, y: 0.5, r: 0.36 }, // (E) TOURS
-      { kind: 'altimeter', x: 0.72, y: 0.5, r: 0.3, face: 'hatot', range: 5000 }, // (E) the French Hatot type (S51)
-      { kind: 'fuelGauge', x: 0.92, y: 0.75, r: 0.14 }, // (E)
-    ],
-  },
 };
+// Nieuport 11: no source describes its instruments. The product owner chose the Camel's panel.
+PANELS.n11 = PANELS.camel;
 
 // Instruments the aircraft did NOT have, said here so it is clear they are left out on purpose.
 export const NOT_FITTED = {

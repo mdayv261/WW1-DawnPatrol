@@ -127,23 +127,24 @@ export const COCKPITS = {
       bezel: 0x7d7d78, plywood: [0xa8743e, 0x6e4626],
     },
   },
-  // Nieuport 11 (Early War). Nothing is on the decking ahead: the Lewis gun is up on the wing above
-  // (drawn with the aircraft's model). No source describes the cockpit; positions and colours are
-  // estimates in the style of the SPAD's French cockpit.
+  // Nieuport 11 (Early War): the Camel's cockpit (product owner; no source describes the original).
+  // Everything is the Camel's, moved by the difference between the two pilots' eyes (0.07 m forward and
+  // 0.11 m down), so that it looks the same from the seat. No guns on the decking, so no hump: the
+  // Lewis gun is up on the wing above (drawn with the aircraft's model).
   n11: {
-    opening: { back: -1.05, front: -0.27, halfWidth: 0.26, rimY: 0.37, rimFrontY: 0.41, rimRadius: 0.018 },
-    floorY: -0.2,
-    decking: { to: 1.3, halfWidth: 0.31, hump: null },
-    panel: { x: -0.27, topY: 0.43, tilt: 0.1 },
+    opening: { back: -1.01, front: -0.09, halfWidth: 0.25, rimY: 0.31, rimFrontY: 0.36, rimRadius: 0.018, frontArch: 0.42 },
+    floorY: -0.31,
+    decking: { to: 1.64, halfWidth: 0.5, hump: null }, // up to the cowling, whose shape the nose grows into (nieuport11Model.js)
+    panel: { x: -0.07, topY: 0.38, tilt: 0.1 },
     crashPad: false,
-    breechX: -0.2,
-    windscreen: { kind: 'small', x: -0.02, halfWidth: 0.12, baseY: 0.43, height: 0.09 },
-    sight: { ringX: 0.2, beadX: 1.2 }, // ring and bead at eye height, set to the gun at the sight range
-    stick: { x: -0.42 },
-    throttle: { x: -0.62, z: -0.225, y: 0.27 },
+    breechX: -0.03,
+    windscreen: { kind: 'small', x: 0.19, halfWidth: 0.12, baseY: 0.37, height: 0.32 }, // standing on the decking, its top level with the Camel's
+    sight: { ringX: 0.39, beadX: 1.42 }, // ring and bead at eye height, set to the gun at the sight range
+    stick: { x: -0.25 },
+    throttle: { x: -0.45, z: -0.215, y: 0.19 },
     style: {
-      leather: 0x6e4428, walls: 'linen', wallColour: 0xcbb98e, frame: 'wood', decking: 0xb4b9be, deckingPattern: 'paint', // bare-metal decking, as the cowling (S60)
-      bezel: 0xb4b4b0, plywood: [0xa8743e, 0x6e4626],
+      leather: 0x6e4428, walls: 'linen', wallColour: 0xcbb68c, frame: 'wood', decking: 0xb4b9be, deckingPattern: 'bare', // bare metal, as the cowling (S60)
+      bezel: 0x2a2a2a, plywood: [0x9c6c3c, 0x6a4424],
     },
   },
 };

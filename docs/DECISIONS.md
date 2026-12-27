@@ -969,3 +969,11 @@ The propeller's turning angle is followed from the engine speed the flight model
 - **The fault:** shadows are only redrawn in the cockpit view, so a flight that began in an outside view had a shadow-casting sun but no shadow map. The browser then refused to draw anything lit by the sun: no ground, no aircraft.
 - **The fix:** `src/render/cockpitShadows.js` (moved out of `session.js`, so it can be tested) asks for one drawing of the map whenever it is missing. After that the outside views leave it alone, as before.
 - **Not chosen:** switching the sun's shadows off outside the cockpit. That makes the browser rebuild its materials at each change of view, which could cause a pause.
+
+## D82. The Nieuport 11 has the Camel's cockpit, blended into its own nose
+- **Product owner's choice.** No source describes the original cockpit or its instruments, so this replaces one estimate with another.
+- **Everything is the Camel's, moved by the difference between the two pilots' eyes** (0.07 m forward, 0.11 m down), so it looks the same from the seat. The eye and the gun aiming do not move.
+- **The dials are the same British ones** (mph and feet), so the one-line readout for the Nieuport uses those units too.
+- **No Vickers guns and no hump:** the Nieuport's Lewis is on the wing, and the hump only covers the Camel's guns.
+- **The nose swells smoothly into the round cowling.** The decking follows the fuselage's shape, so it meets the cowling without a step inside and out. The swelling sides replace the flat cheek panels. The decking has the model's plain metal finish (`deckingPattern: 'bare'`) instead of worn paint.
+- **Drawing only.** Flight, hit boxes and crash points are identical, so the room server needs no update.

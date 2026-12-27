@@ -793,9 +793,13 @@ Which instruments each aircraft's panel has and roughly where. The code is `src/
 | e4 | fuelGauge | between the guns, in a small housing | share of tank | S54 | medium | Herris and Scott: on Boelcke's 123/15 the fuel gauge sat in a streamlined housing beside the centre gun; on 122/15 between the guns. |
 | e4 | altimeter | on the port side of the cockpit | metres | S54 | medium | Herris and Scott: an altimeter fitted to the port side of the cockpit on a late-production E.IV. |
 | e4 | airspeed | on the port wing root | km/h | S54 | medium | Herris and Scott: an anemometer on the port wing of Parschau's 122/15. Drawn as a dial on the wing root where the pilot can see it. |
-| n11 | tachometer | panel, left | tours/min | ASSUMPTION | estimate | No source describes the Nieuport 11's instruments. A rev counter was standard with a rotary engine; French dial as on the SPAD. |
-| n11 | altimeter | panel, right | metres | ASSUMPTION | estimate | Not described. A French Hatot altimeter (S51 describes the type, about 1917), as on the SPAD. |
-| n11 | fuelGauge | panel, lower right | share of tank | ASSUMPTION | estimate | Not described. A small fuel gauge, typical of the period. |
+| n11 | tachometer | upper left | rpm | ASSUMPTION | estimate | No source describes the Nieuport 11's instruments. The product owner chose the Camel's panel (S47), with the same dials in the same places. |
+| n11 | compass | upper centre | degrees | ASSUMPTION | estimate | As above: the Camel's panel. |
+| n11 | airspeed | upper right | mph | ASSUMPTION | estimate | As above: the Camel's panel, so a British dial. |
+| n11 | altimeter | lower centre | feet | ASSUMPTION | estimate | As above: the Camel's panel, so a British dial. |
+| n11 | airPressure | lower right | share of scale | ASSUMPTION | estimate | As above: the Camel's panel. |
+| n11 | switches | lower left | on/off | ASSUMPTION | estimate | As above: the Camel's panel. |
+| n11 | pulsator | far left | — | ASSUMPTION | estimate | As above. The rotary engine had an oil pulsator in any case. |
 
 Not fitted: nothing at present. (The Albatros had no altimeter, as on the AWM aircraft (S50), and the Dr.I none by analogy, until the product owner chose the same panel of period instruments for both in Phase 6.) The modern HUD shows the height for any aircraft.
 
