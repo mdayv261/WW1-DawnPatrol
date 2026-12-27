@@ -10,6 +10,7 @@
 
 import { Vector3 } from 'three';
 import { G } from '../core/constants.js';
+import { noseX } from '../aircraft/shape.js';
 
 const cache = new WeakMap();
 
@@ -59,7 +60,7 @@ export function gearGeometry(ac, common) {
     ],
     // Touching the ground with any of these ends the flight.
     crashPoints: [
-      { name: 'Propeller strike', p: new Vector3(0.36 * L + 0.05, -D / 2, 0) },
+      { name: 'Propeller strike', p: new Vector3(noseX(ac) + 0.05, -D / 2, 0) },
       { name: 'Left wingtip struck the ground', p: new Vector3(0.1, -0.3, -lowerSpan / 2) },
       { name: 'Right wingtip struck the ground', p: new Vector3(0.1, -0.3, lowerSpan / 2) },
     ],

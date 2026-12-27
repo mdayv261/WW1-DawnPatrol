@@ -9,6 +9,7 @@
 import { common as defaultCommon } from '../aircraft/common.js';
 import { ZONE_LAYOUT as Z } from '../aircraft/weapons.js';
 import { wingLevels } from '../physics/wingLevels.js';
+import { noseX, fuselageEndX, tailplaneExtent, rudderExtent } from '../aircraft/shape.js';
 
 const cache = new WeakMap();
 
@@ -28,13 +29,14 @@ export function hitZones(ac, common = defaultCommon) {
   const v = ac.visual;
   const cowl = v.cowlingDiameter / 2;
   zones = [
-    box('engine', Z.engineX * L, 0, 0, (Z.engineLength * L) / 2, cowl, cowl),
+    box('engine', Z.engineX * L + (noseX(ac) - 0.36 * L), 0, 0, // keeps its place behind the propeller
+      (Z.engineLength * L) / 2, cowl, cowl),
     box('fuel', Z.fuelX * L, 0, 0, (Z.fuelLength * L) / 2, Z.fuelSize / 2, Z.fuelSize / 2),
     box('pilot', -ac.cockpit.eyeBehind - 0.1, 0.2, 0, Z.pilotSize[0] / 2, Z.pilotSize[1] / 2, Z.pilotSize[2] / 2),
   ];
   // The fuselage from the tail to the front of the cockpit area.
   const front = 0.2 * L;
-  const back = -0.65 * L;
+  const back = fuselageEndX(ac);
   zones.push(box('fuselage', (front + back) / 2, 0, 0, (front - back) / 2, v.fuselageDepth / 2, v.fuselageWidth / 2));
 
   wingLevels(ac, common).forEach((w, level) => {
@@ -47,8 +49,20 @@ export function hitZones(ac, common = defaultCommon) {
     }
   });
 
-  zones.push(box('tailplane', Z.tailX * L, 0.05, 0, v.tailChord / 2, Z.tailThickness, v.tailSpan / 2));
-  zones.push(box('fin', Z.tailX * L, v.finHeight / 2, 0, v.tailChord / 2, v.finHeight / 2, 0.06));
+  if (v.tailplane) {
+    // A triangle fills only part of the rectangle round it, so its box has the full span but the
+    // depth that gives the tailplane's true area, placed about the middle of that area.
+    const t = tailplaneExtent(v.tailplane);
+    zones.push(box('tailplane', t.x, t.y, 0, t.area / t.span / 2, Z.tailThickness, t.span / 2));
+  } else {
+    zones.push(box('tailplane', Z.tailX * L, 0.05, 0, v.tailChord / 2, Z.tailThickness, v.tailSpan / 2));
+  }
+  if (v.rudder) {
+    const r = rudderExtent(v.rudder);
+    zones.push(box('fin', (r.front + r.back) / 2, (r.top + r.bottom) / 2, 0, (r.front - r.back) / 2, (r.top - r.bottom) / 2, 0.06));
+  } else {
+    zones.push(box('fin', Z.tailX * L, v.finHeight / 2, 0, v.tailChord / 2, v.finHeight / 2, 0.06));
+  }
   byCommon.set(common, zones);
   return zones;
 }

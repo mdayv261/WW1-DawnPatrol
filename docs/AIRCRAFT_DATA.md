@@ -91,6 +91,7 @@ All values are stored in SI units. The original figure and unit from the source 
 | S61 | Deutsches Museum, Flugwerft Schleissheim, Oberursel U III: 14-cylinder two-row rotary, 118 kW (160 hp) at 1,200 rpm, bore 124 mm, stroke 140 mm, 23.7 L, 193 kg | https://www.deutsches-museum.de/en/flugwerft-schleissheim/ausstellung/flugantriebe-und-raketen/oberursel-u-iii | Museum record, original engine |
 | S62 | Smithsonian NASM, Le Rhone Model C 9-cylinder rotary (A19200011000; also A19820090000): 80 hp at 1,200 rpm, 105 x 140 mm, 10.9 L, 109 kg (115 kg for the second engine); and Australian War Memorial C111373, Le Rhône 9C: 80 hp at 1,200 rpm, 11 L, diameter 940 mm | https://si.edu/object/le-rhone-model-c-9-cylinder-rotary-engine:nasm_A19200011000 and https://www.awm.gov.au/collection/C111373 | Museum records, original engines (Smithsonian read through search-result summaries only, the page blocks automated reading) |
 | S63 | Heugh Battery Museum, .303 Lewis Gun 1914 Pattern Mk I record: 500-600 rounds a minute, 47- or 97-round magazine | https://museumdata.uk/objects/6d361fb8-3764-34c8-a32a-fa0551350199 | Museum record |
+| S64 | Air Technical Services (British), General Arrangement of the Fokker Triplane, scale 3/4 in to 1 ft; Imperial War Museum, Q 68990 | https://www.historyofwar.org/Pictures/pictures_fokker_drI_plans.html | Dimensioned wartime drawing (reproduced on a web page); written sizes read directly, other points measured off it against them |
 
 Transcriptions on flyingmachines.ru reproduce the named books' tables; values from them are rated medium because the transcription itself was not checked against the printed book.
 
@@ -255,7 +256,7 @@ No original Dr.I survives (S6), so all geometry and weights come from reproducti
 | Rate of climb | 5.7 | m/s | 5.7 m/s | S7 | medium | Altitude not stated. |
 | Armament | 2 x 7.92 mm LMG 08/15, synchronised | — | two 7.92 mm Spandau LMG 08/15 | S6, S10 | high | S7 says "LMG 08". |
 | Rounds carried per gun (`guns.rounds`) | 500 | rounds | — | S26 | medium | Herris and Phillips (S26): each LMG 08/15 "carried 500 rounds" on the prototype V.5; taken to apply to production aircraft. |
-| Gun muzzle ahead of the CG (`guns.muzzleX`) | 1.73 | m | — | ASSUMPTION | estimate | Not found. About 0.30 of the length, just behind the propeller plane; places the guns on top of the nose as the sources describe. Shots are timed so they pass between the propeller blades. |
+| Gun muzzle ahead of the CG (`guns.muzzleX`) | 1.4 | m | — | ASSUMPTION | estimate | Not found. Over the cowling and behind the propeller plane; places the guns on top of the nose as the sources describe. Shots are timed so they pass between the propeller blades. Was 1.73, before the nose was shortened to its true length (D80). |
 | Gun muzzle above the CG (`guns.muzzleY`) | 0.59 | m | — | ASSUMPTION | estimate | Not found. On top of the cowling, above the engine: the cowling's top is 0.54 m (centre 0.02 m + radius 0.52 m), plus the barrel jacket's radius; the guns stood on posts above the decking, as in a photograph of a replica (S52). Was 0.52, inside the cowling (Phase 6). |
 | Gun muzzle each side of the centre line (`guns.muzzleZ`) | 0.17 | m | — | ASSUMPTION | estimate | Not found. The spacing in a photograph of a replica's cockpit (S52), about a third of a metre apart. Was 0.14 (Phase 6). |
 | Fuel carried (`fuel.capacity`) | 54 | kg | 75 litres | S26 | medium | Herris and Phillips give a 75 litre tank for the V.5 prototype. Converted at 0.72 kg per litre, an assumed petrol density. |
@@ -275,15 +276,27 @@ No original Dr.I survives (S6), so all geometry and weights come from reproducti
 | Wheel track (`gear.track`) | 1.25 | m | — | ASSUMPTION | estimate | Not found. Scaled from the span with the average track/span ratio of the Camel and SPAD (0.174). |
 | Wheel radius (`gear.wheelRadius`) | 0.33 | m | — | ASSUMPTION | estimate | Not found. Typical of the roughly 700 mm wheels of WWI fighters; only affects the drawn wheels. |
 | Main wheel contact ahead of the CG (`gear.mainAhead`) | 0.08 | fraction of length | — | ASSUMPTION | estimate | Not found. Places the wheel contact about 18 degrees ahead of the CG in the level attitude, the usual tail-dragger layout; less would nose over too easily, more would make lifting the tail hard. |
-| Tailskid behind the CG (`gear.tailAt`) | 0.62 | fraction of length | — | ASSUMPTION | estimate | Not found. The skid sits near the tail post; matches the drawn model. |
-| Three-point ground attitude (`gear.groundAngle`) | 0.192 | rad | about 11 degrees | ASSUMPTION | estimate | Not found. Typical nose-up angle of a WWI tail-dragger at rest. |
+| Tailskid behind the CG (`gear.tailAt`) | 0.5653 | fraction of length | 3.262 m | S64 | medium | Measured off the drawing: the skid touches 0.017 m behind the rudder hinge. The hinge's own distance behind the CG is an estimate (below). |
+| Three-point ground attitude (`gear.groundAngle`) | 0.2885 | rad | about 16.5 degrees | S64 | medium | Measured off the drawing: the line from the wheels to the short tailskid. Was 11 degrees, an estimate (D80). |
 | Pilot's eye behind the CG (`cockpit.eyeBehind`) | 1 | m | — | ASSUMPTION | estimate | Not found. The pilot sat behind the middle wing; the eye is placed so the whole instrument panel shows below the raised guns (0.63 before Phase 6). Camera, 3D cockpit and the pilot's hit box. |
 | Pilot's eye above the CG (`cockpit.eyeAbove`) | 0.72 | m | — | ASSUMPTION | estimate | Not found. A little above the top of the guns (their centre line is `guns.muzzleY`), level with their ring sights. Camera and 3D cockpit only. Was 0.6 before the 3D cockpit, then 0.66 (Phase 6). |
 | Wing chord (`visual.chord`) | 1.0 | m | 980 mm, then 1000 mm | S39 | medium | All three wings. The chord was changed from 980 mm (prototype) to 1000 mm for production aircraft (S39). |
 | Wing stagger (`visual.stagger`) | 0.15 | m | — | ASSUMPTION | estimate | The production Dr.I stagger was not found; the MAG-Fokker 90.03 (a different machine) had 0.23 to 0.26 m (S28). A smaller value is used for the shorter Dr.I. |
-| Tailplane span (`visual.tailSpan`) | 2.6 | m | — | ASSUMPTION | estimate | Not found. About a third of the 7.19 m wingspan, as on the other types. |
-| Tailplane chord (`visual.tailChord`) | 0.7 | m | — | ASSUMPTION | estimate | Not found. Assumed from the span and a typical tailplane area. |
-| Rudder height (`visual.finHeight`) | 0.9 | m | — | ASSUMPTION | estimate | Not found. The Dr.I has no fixed fin, only a comma-shaped rudder (S39); the height is assumed from the overall height of 2.95 m. |
+| Span over the elevators (`visual.tailSpan`) | 2.692 | m | 8 ft 10 in | S64 | medium | Written on the drawing. |
+| Tailplane front to elevator rear (`visual.tailChord`) | 1.625 | m | 4 ft 0 in and 1 ft 4 in | S64 | medium | The two depths written on the drawing, ahead of and behind the hinge. |
+| Top of the rudder above the CG (`visual.finHeight`) | 0.663 | m | rudder 2 ft 9 in high | S64 | medium | The Dr.I has no fixed fin (S39). The rudder's height is written on the drawing; its place above the CG follows the tailplane's height. |
+| Front of the cowling ahead of the CG (`visual.noseX`) | 1.747 | m | — | ASSUMPTION | estimate | Set so that the model, from propeller to rudder, is the documented 5.77 m long. |
+| Elevator hinge, x and y from the CG (`visual.tailplane.hinge`) | -3.145, 0.13 | m | — | ASSUMPTION | estimate | Not on the drawing, which does not mark the CG. Placed where the model's tailplane already was. |
+| Tailplane tilt (`visual.tailplane.incidence`) | 0.061 | rad | about 3.5 degrees | ASSUMPTION | estimate | Front edge up, judged from the drawing's side view. |
+| Tailplane thickness (`visual.tailplane.thickness`) | 0.035 | m | — | ASSUMPTION | estimate | Not found. A steel-tube frame covered in fabric. |
+| Elevator clearance (`visual.tailplane.gap`) | 0.015 | m | — | ASSUMPTION | estimate | Not found. Only so that the joint shows. |
+| Tailplane outline, right half (`visual.tailplane.fixed`) | 6 points | m | 6 ft 7 in wide at the hinge, 4 ft 0 in deep | S64 | medium | Written sizes. The front corners are carried on into the fuselage, which is a little slimmer here than on the drawing. |
+| Elevator outline (`visual.tailplane.elevator`) | 14 points | m | 1 ft 4 in behind the hinge | S64 | medium | Written span and depth; the horns and curves are measured off the drawing. |
+| Rudder hinge, x from the CG (`visual.rudder.hingeX`) | -3.245 | m | — | ASSUMPTION | estimate | 0.10 m behind the elevator hinge, measured off the drawing; the elevator hinge itself is an estimate. |
+| Rudder thickness (`visual.rudder.thickness`) | 0.04 | m | — | ASSUMPTION | estimate | Not found. As the rudder was drawn before; a flat steel-tube frame. |
+| Rudder outline (`visual.rudder.outline`) | 26 points | m | 2 ft 9 1/2 in long, 2 ft 9 in high, 7 1/2 in ahead of the hinge | S64 | medium | Written sizes; the curve is measured off the drawing. |
+| Tailskid width (`visual.tailskid.thickness`) | 0.05 | m | — | ASSUMPTION | estimate | Not found; the drawing's front view does not show it. As drawn before. |
+| Tailskid outline (`visual.tailskid.outline`) | 11 points | m | — | S64 | medium | Measured off the drawing's side view: a short curved shoe. |
 | Greatest fuselage depth (`visual.fuselageDepth`) | 0.85 | m | — | ASSUMPTION | estimate | Not found. A short, slab-sided fuselage (S39) sized to a seated pilot. |
 | Greatest fuselage width (`visual.fuselageWidth`) | 0.68 | m | — | ASSUMPTION | estimate | Not found. Chosen to fit a seated pilot's shoulders (0.62), then widened 10% in Phase 6 at the product owner's request for a roomier cockpit. Also sets the width of the fuselage's hit box. |
 | Engine cowling diameter (`visual.cowlingDiameter`) | 1.04 | m | engine 960 mm | ASSUMPTION | estimate | The Oberursel UR.II is 960 mm across (S39); 1.04 m adds an assumed cowling thickness. |

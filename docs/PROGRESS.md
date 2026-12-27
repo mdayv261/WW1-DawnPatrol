@@ -6,6 +6,16 @@ Read this at the start of every session.
 
 **Early War add-on (E1-E6): published 18 Oct 2026.**
 
+## Fokker Dr.I to a dimensioned drawing, and black compass cards (D80), 27 Dec 2026
+
+**Done:** the Dr.I has its real triangular tailplane, nearly round rudder, true length and short tailskid. Its stance, gun muzzles, crash points and hit boxes match. Compass cards are black with white figures (20% larger) and marks. The auto-rudder holds every aircraft straighter on take-off. Speeds and climb (`npm run validate`) are unchanged, and so are the other five aircraft's shapes. `mp:smoke` passed against a local room server on protocol version 5. Frame render about 3-6 ms in the cockpit and 2-4 ms outside, the same as before (CPU and GPU, 1280x760, Medium).
+
+**Not published.** It needs the product owner's permission for two steps, in this order: the room server (`mp:testcopy`, then `mp:deploy`), then the push. Until both are done, live multiplayer stays on version 4.
+
+**To test in the browser:** fly the Dr.I from the airfield. From outside, look at the tail and at how steeply it sits. Take off with and without auto-rudder. Land with a little power, and bring the stick fully back as it slows. In the cockpit, check the compass.
+
+**Known issue, there before this change:** on Medium and High quality the outside view shows only sky and clouds until the cockpit view has been shown once. The cockpit shadow map does not exist until then (`cockpitShadows` in `src/game/session.js`), and everything that receives shadows fails to draw. Seen in the built-in browser; not checked in others.
+
 ## Fokker E.IV wing no longer crosses the cockpit (D79), 27 Dec 2026
 
 **Done:** the E.IV's wing was drawn as one slab through the cockpit and hid the lower half of the rev counter. It is now two panels that meet the fuselage sides. Drawing only: flight, damage and hit boxes are unchanged. New tests check that the wing hides none of the dials in the cockpit and leaves no gap at the roots.

@@ -99,6 +99,8 @@ describe('aircraft data files match docs/AIRCRAFT_DATA.md', () => {
 
       it('every number in the aircraft file has a row in the document', () => {
         const covered = new Set(rows.map(rowPath).filter(Boolean).map((p) => p[0]));
+        // An outline measured off a drawing has one row for the whole list of points, not one a point.
+        const lists = [...covered].filter((path) => Array.isArray(get(ac, path)));
         for (const [path, value] of leaves(ac)) {
           if (typeof value !== 'number' || ['wings', 'engine.rotationSign'].includes(path)) continue;
           // Zero means "none" or "reference" (no rotating mass on an inline
@@ -106,7 +108,7 @@ describe('aircraft data files match docs/AIRCRAFT_DATA.md', () => {
           // and a gear ratio of 1 means direct drive; both are explained in prose.
           if (value === 0) continue;
           if (path === 'propeller.gearRatio' && value === 1) continue;
-          expect(covered.has(path), `${ac.id}: ${path} has no row in AIRCRAFT_DATA.md`).toBe(true);
+          expect(covered.has(path) || lists.some((l) => path.startsWith(`${l}.`)), `${ac.id}: ${path} has no row in AIRCRAFT_DATA.md`).toBe(true);
         }
       });
     });

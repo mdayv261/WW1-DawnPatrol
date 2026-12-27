@@ -5,6 +5,10 @@ import { createAircraftMesh, setControlSurfaces } from '../src/render/aircraftMe
 import { wingPlan } from '../src/render/models/layout.js';
 import { triangleCount } from '../src/render/models/parts.js';
 import { gearGeometry } from '../src/physics/ground.js';
+import { fuselageAt } from '../src/render/models/parts.js';
+import { noseX } from '../src/aircraft/shape.js';
+import { hitPoints } from '../src/physics/hitpoints.js';
+import { hitZones } from '../src/weapons/zones.js';
 
 // The 3D models are built from each aircraft's data. These tests check that
 // the sizes match the documented dimensions, the number and relative size of
@@ -70,7 +74,8 @@ describe('aircraft models', () => {
         const blade = boxOf(prop);
         expect((blade.max.y - blade.min.y) / ac.propeller.diameter).toBeGreaterThan(0.99);
         expect((blade.max.y - blade.min.y) / ac.propeller.diameter).toBeLessThan(1.01);
-        expect(prop.position.x).toBeCloseTo(0.36 * ac.geometry.length + 0.05, 6);
+        expect(prop.position.x).toBeCloseTo(noseX(ac) + 0.05, 6);
+        expect(prop.position.x).toBeCloseTo(gearGeometry(ac, common).crashPoints[0].p.x, 6);
         expect(group.children).toContain(prop);
       });
 
@@ -130,6 +135,63 @@ describe('aircraft models', () => {
     const wings = parts(group, 'wing').sort((p, q) => boxOf(q).max.y - boxOf(p).max.y);
     expect(wings[1].userData.chord / wings[0].userData.chord).toBeLessThan(0.7);
     expect(wings[1].userData.span).toBeLessThan(wings[0].userData.span);
+  });
+});
+
+describe("the Fokker Dr.I's shape, from the dimensioned drawing (S64)", () => {
+  const ac = AIRCRAFT.dr1;
+  const model = build(ac);
+  const g = gearGeometry(ac, common);
+  const [tail] = parts(model.group, 'tail');
+  const inch = 0.0254;
+
+  it('has the tailplane and elevator sizes written on it, in scale with the wing', () => {
+    const all = boxOf(tail);
+    for (const e of model.controls.elevators) all.union(boxOf(e));
+    expect(all.max.z - all.min.z).toBeCloseTo(106 * inch, 2); // 8 ft 10 in
+    expect(tail.position.x - all.min.x).toBeCloseTo(16 * inch, 2); // 1 ft 4 in
+    expect(boxOf(tail).max.z * 2).toBeCloseTo(79 * inch, 2); // 6 ft 7 in
+  });
+
+  it('has the rudder sizes written on it, and the fuselage ends at its hinge', () => {
+    const b = boxOf(model.controls.rudder);
+    expect(Math.abs(b.max.x - b.min.x - 33.5 * inch)).toBeLessThan(0.015); // 2 ft 9 1/2 in
+    expect(Math.abs(b.max.y - b.min.y - 33 * inch)).toBeLessThan(0.015); // 2 ft 9 in
+    expect(Math.abs(b.max.x - model.controls.rudder.position.x - 7.5 * inch)).toBeLessThan(0.01); // 7 1/2 in
+    const end = Math.min(...model.stations.map((s) => s.x));
+    expect(Math.abs(end - ac.visual.rudder.hingeX)).toBeLessThan(0.05);
+  });
+
+  it('is its documented length, within 1%', () => {
+    const b = boxOf(model.group);
+    expect(Math.abs((b.max.x - b.min.x) / ac.geometry.length - 1)).toBeLessThan(0.01);
+  });
+
+  it('stands on a short tailskid that starts inside the fuselage', () => {
+    const [skid] = parts(model.group, 'skid');
+    const b = boxOf(skid);
+    expect(b.min.y).toBeCloseTo(g.tailY, 3);
+    const body = fuselageAt(model.stations, b.max.x);
+    expect(b.max.y).toBeGreaterThan(body.y - body.h / 2);
+    expect(body.y - body.h / 2 - b.min.y).toBeLessThan(0.32);
+  });
+
+  it('its hit boxes and crash points are where the model is', () => {
+    const zone = (n) => hitZones(ac, common).find((z) => z.name === n);
+    const rudder = boxOf(model.controls.rudder);
+    const fin = zone('fin');
+    expect(fin.cx - fin.hx).toBeCloseTo(rudder.min.x, 2);
+    expect(fin.cx + fin.hx).toBeCloseTo(rudder.max.x, 2);
+    expect(fin.cy + fin.hy).toBeCloseTo(rudder.max.y, 2);
+    const t = zone('tailplane');
+    const drawn = boxOf(tail);
+    for (const e of model.controls.elevators) drawn.union(boxOf(e));
+    expect(t.hz).toBeCloseTo(drawn.max.z, 2);
+    expect(t.cx - t.hx).toBeGreaterThan(drawn.min.x); // the triangle's true area, not the rectangle round it
+    expect(t.cx + t.hx).toBeLessThan(drawn.max.x);
+    expect((4 * t.hx * t.hz) / ((drawn.max.x - drawn.min.x) * (drawn.max.z - drawn.min.z))).toBeLessThan(0.7);
+    expect(zone('engine').cx + zone('engine').hx).toBeLessThan(noseX(ac) + 0.05 + ac.propeller.diameter / 2);
+    expect(Math.min(...hitPoints(ac, common).map((p) => p.x))).toBeCloseTo(rudder.min.x, 2);
   });
 });
 

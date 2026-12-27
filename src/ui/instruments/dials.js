@@ -7,6 +7,7 @@ import { twoHandAltimeter } from '../instrumentMath.js';
 
 const SWEEP = (300 * Math.PI) / 180;
 const FACE = 0.88; // the face's radius inside the bezel, as a share of r (see face())
+const COMPASS = { card: '#050505', ink: '#ffffff', figure: 0.66 }; // black card, white figures and marks; figure height as a share of r
 const LINE = 0.13 * 1.2; // one line of the small lettering (its font is 0.13 r)
 
 export const STYLES = {
@@ -134,22 +135,31 @@ export function drawInstrument(ctx, kind, cx, cy, r, value, styleName, aircraft,
       // A card seen through a window: the heading in the middle, the points of the compass going by.
       ctx.fillStyle = s.bezel;
       ctx.fillRect(cx - r * 1.3, cy - r * 0.75, r * 2.6, r * 1.5);
-      ctx.fillStyle = '#0d2a1c';
+      ctx.fillStyle = COMPASS.card;
       ctx.fillRect(cx - r * 1.15, cy - r * 0.6, r * 2.3, r * 1.2);
       ctx.save();
       ctx.beginPath();
       ctx.rect(cx - r * 1.15, cy - r * 0.6, r * 2.3, r * 1.2);
       ctx.clip();
-      ctx.fillStyle = s.ink;
+      ctx.fillStyle = COMPASS.ink;
+      ctx.strokeStyle = COMPASS.ink;
+      ctx.lineCap = 'butt';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = `bold ${Math.round(r * 0.55)}px ${s.serif}`;
+      ctx.font = `bold ${Math.round(r * COMPASS.figure)}px ${s.serif}`;
       const pxPerDeg = (r * 2.3) / 60; // 60 degrees across the window
-      for (let d = 0; d < 360; d += 30) {
-        let off = ((d - value.heading + 540) % 360) - 180;
+      for (let d = 0; d < 360; d += 5) {
+        const off = ((d - value.heading + 540) % 360) - 180;
         if (Math.abs(off) > 40) continue;
+        // A mark every 5 degrees, longer at 10 and longest at the numbered 30s.
+        ctx.lineWidth = r * (d % 10 === 0 ? 0.05 : 0.03);
+        ctx.beginPath();
+        ctx.moveTo(cx + off * pxPerDeg, cy + r * 0.6);
+        ctx.lineTo(cx + off * pxPerDeg, cy + r * (d % 30 === 0 ? 0.28 : d % 10 === 0 ? 0.36 : 0.45));
+        ctx.stroke();
+        if (d % 30 !== 0) continue;
         const label = { 0: 'N', 90: 'E', 180: 'S', 270: 'W' }[d] ?? String(d / 10);
-        ctx.fillText(label, cx + off * pxPerDeg, cy + r * 0.05);
+        ctx.fillText(label, cx + off * pxPerDeg, cy - r * 0.12);
       }
       ctx.restore();
       ctx.strokeStyle = '#d04a2a';

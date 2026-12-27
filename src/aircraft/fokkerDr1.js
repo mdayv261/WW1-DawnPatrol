@@ -49,8 +49,8 @@ export const fokkerDr1 = {
     track: 1.25, // m, distance between the main wheels (E) scaled from span
     wheelRadius: 0.33, // m (E)
     mainAhead: 0.08, // main wheel contact ahead of the centre of gravity, fraction of length (E)
-    tailAt: 0.62, // tailskid behind the centre of gravity, fraction of length (E)
-    groundAngle: 0.192, // rad, three-point attitude, about 11 degrees nose up (E)
+    tailAt: 0.5653, // tailskid behind the centre of gravity, fraction of length (M): 0.017 m behind the rudder hinge, measured off the drawing (S64)
+    groundAngle: 0.2885, // rad, three-point attitude, 16.5 degrees nose up (M): the line from the wheels to the skid on the drawing (S64)
   },
   // Pilot's eye, body axes from the centre of gravity (E). Rendering only.
   cockpit: {
@@ -61,9 +61,46 @@ export const fokkerDr1 = {
   visual: {
     chord: 1.0, // wing chord, all three wings (M)
     stagger: 0.15, // each wing ahead of the one below (E)
-    tailSpan: 2.6, // tailplane span (E)
-    tailChord: 0.7, // tailplane chord (E)
-    finHeight: 0.9, // rudder height; there is no fixed fin (E)
+    noseX: 1.747, // front of the cowling ahead of the centre of gravity (E) so that the model is its documented length
+    tailSpan: 2.692, // over the elevators (M) 8 ft 10 in
+    tailChord: 1.625, // front of the tailplane to the back of the elevators (M) 4 ft 0 in and 1 ft 4 in
+    finHeight: 0.663, // top of the rudder above the centre of gravity; there is no fixed fin (M)
+    // Outlines from the general arrangement drawing (S64), m. The tailplane's are its right half, seen
+    // from above: [out from the centre line, ahead of the elevator hinge].
+    tailplane: {
+      hinge: [-3.145, 0.13], // x, y of the elevator hinge (E)
+      incidence: 0.061, // rad, front edge up (E)
+      thickness: 0.035, // (E)
+      gap: 0.015, // clearance round the elevators (E)
+      fixed: [
+        [0, 0], [1.003, 0], [1.003, 0.318], [0.28, 1.219], [0.15, 1.381], [0, 1.381],
+      ],
+      elevator: [
+        [0.13, 0], [1.003, 0], [1.003, 0.318], [1.274, -0.02], [1.325, -0.1], [1.346, -0.18],
+        [1.335, -0.27], [1.285, -0.35], [1.22, -0.395], [1.14, -0.406], [0.53, -0.406], [0.45, -0.385],
+        [0.39, -0.35], [0.14, -0.09],
+      ],
+    },
+    // Seen from the side: [ahead of the hinge, height]. The part ahead of the hinge is the balance area.
+    rudder: {
+      hingeX: -3.245,
+      thickness: 0.04, // (E)
+      outline: [
+        [0, 0.199], [0.132, 0.199], [0.168, 0.311], [0.185, 0.386], [0.173, 0.46], [0.132, 0.526],
+        [0.074, 0.592], [0, 0.637], [-0.091, 0.658], [-0.206, 0.663], [-0.305, 0.658], [-0.388, 0.637],
+        [-0.47, 0.595], [-0.536, 0.542], [-0.602, 0.46], [-0.645, 0.378], [-0.66, 0.279], [-0.652, 0.179],
+        [-0.619, 0.089], [-0.561, 0.006], [-0.479, -0.068], [-0.388, -0.109], [-0.289, -0.129], [-0.157, -0.151],
+        [-0.058, -0.17], [0, -0.175],
+      ],
+    },
+    // Seen from the side: [ahead of, above] the point where it touches the ground.
+    tailskid: {
+      thickness: 0.05, // (E)
+      outline: [
+        [0, 0], [0.074, 0.041], [0.206, 0.19], [0.322, 0.305], [0.272, 0.338], [0.14, 0.206],
+        [0.091, 0.132], [0.008, 0.083], [-0.058, 0.083], [-0.079, 0.058], [-0.058, 0.017],
+      ],
+    },
     fuselageDepth: 0.85, // greatest fuselage depth (E)
     fuselageWidth: 0.68, // greatest fuselage width (E) widened 10% for a roomier cockpit (product owner)
     cowlingDiameter: 1.04, // engine cowling (E)
@@ -81,7 +118,7 @@ export const fokkerDr1 = {
     type: 'lmg0815',
     rounds: 500, // per gun, Herris and Phillips: 500 rounds per gun on the prototype V.5 (M)
     synchroniser: 'mechanical interrupter gear (the maker and type were not found in an allowed source)',
-    muzzleX: 1.73, // m ahead of the centre of gravity: about 0.30 of the length, just behind the propeller plane (E)
+    muzzleX: 1.4, // m ahead of the centre of gravity: over the cowling, behind the propeller plane (E)
     muzzleY: 0.59, // m above the centre of gravity: on top of the cowling (E) its top is 0.54 m (centre 0.02 + radius 0.52), plus the jacket's radius; the guns stood on posts above the decking
     muzzleZ: 0.17, // m each side of the centre line: the two guns sit this far left and right (E) as in a photograph of a replica (S52)
   },

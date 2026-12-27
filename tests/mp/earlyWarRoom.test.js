@@ -10,7 +10,7 @@ import { withLoadout } from '../../src/weapons/mounts.js';
 
 // Phase E5: the host chooses the era (and mixed eras) in the lobby; players choose that era's
 // aircraft and loadouts; the drum change, the gun count and the lower wing travel to and from
-// the room server (protocol version 4).
+// the room server (since protocol version 4).
 
 const hello = (name) => ({ type: 'hello', v: PROTOCOL_VERSION, name, token: `token-${name}-xyz` });
 const T0 = 1_000_000;
@@ -25,8 +25,8 @@ function room(...names) {
 }
 
 describe('the era in the lobby', () => {
-  it('is protocol version 4, with Late War and mixed eras off by default', () => {
-    expect(PROTOCOL_VERSION).toBe(4);
+  it('is protocol version 5, with Late War and mixed eras off by default', () => {
+    expect(PROTOCOL_VERSION).toBe(5);
     expect(DEFAULT_SETTINGS.era).toBe('late');
     expect(DEFAULT_SETTINGS.mixedEras).toBe(false);
     expect(cleanSettings({ era: 'early', mixedEras: true })).toMatchObject({ era: 'early', mixedEras: true });

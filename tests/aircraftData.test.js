@@ -9,8 +9,8 @@ const FILE = new URL('../docs/AIRCRAFT_DATA.md', import.meta.url);
 const text = readFileSync(FILE, 'utf8');
 
 const AIRCRAFT = ['Sopwith Camel F.1', 'SPAD S.XIII', 'Fokker Dr.I', 'Albatros D.V', 'Fokker E.IV', 'Nieuport 11'];
-// Signed by convention (a yaw against the roll), so allowed to be negative.
-const SIGNED = ['`controls.cnDeltaRoll`'];
+// Signed by convention (a yaw against the roll; a position behind the centre of gravity), so allowed to be negative.
+const SIGNED = ['`controls.cnDeltaRoll`', '`visual.tailplane.hinge`', '`visual.rudder.hingeX`'];
 const CONFIDENCE = ['high', 'medium', 'estimate'];
 const COLUMNS = ['Parameter', 'Value', 'Unit', 'Original figure', 'Source', 'Confidence', 'Notes'];
 

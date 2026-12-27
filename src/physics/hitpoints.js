@@ -9,6 +9,7 @@
 import { Vector3 } from 'three';
 import { gearGeometry } from './ground.js';
 import { wingLevels } from './wingLevels.js';
+import { noseX, tailplaneExtent, rudderExtent } from '../aircraft/shape.js';
 
 const cache = new WeakMap();
 
@@ -25,9 +26,9 @@ export function hitPoints(ac, common) {
   const L = ac.geometry.length;
   const D = ac.propeller.diameter;
   const g = gearGeometry(ac, common);
-  const propX = 0.36 * L + 0.05;
+  const propX = noseX(ac) + 0.05;
   pts = [
-    new Vector3(0.36 * L + 0.1, 0, 0), // propeller hub
+    new Vector3(noseX(ac) + 0.1, 0, 0), // propeller hub
     new Vector3(propX, D / 2, 0), new Vector3(propX, -D / 2, 0), // propeller tips, up and down
     new Vector3(propX, 0, D / 2), new Vector3(propX, 0, -D / 2), // and to each side
     new Vector3(0.2 * L, 0.5, 0), new Vector3(0, 0.55, 0), // top of the fuselage
@@ -42,8 +43,14 @@ export function hitPoints(ac, common) {
   }
 
   // Tail.
-  for (const side of [-1, 1]) pts.push(new Vector3(-0.55 * L, 0.05, (side * v.tailSpan) / 2));
-  pts.push(new Vector3(-0.65 * L, 0.1, 0), new Vector3(-0.6 * L, v.finHeight + 0.05, 0));
+  const tail = v.tailplane ? tailplaneExtent(v.tailplane) : { tipX: -0.55 * L, y: 0.05 };
+  for (const side of [-1, 1]) pts.push(new Vector3(tail.tipX, tail.y, (side * v.tailSpan) / 2));
+  if (v.rudder) {
+    const r = rudderExtent(v.rudder);
+    pts.push(new Vector3(r.back, r.rearY, 0), new Vector3(r.topX, r.top, 0));
+  } else {
+    pts.push(new Vector3(-0.65 * L, 0.1, 0), new Vector3(-0.6 * L, v.finHeight + 0.05, 0));
+  }
 
   // Wheels and tailskid (the ground model handles the ground; these catch trees and buildings).
   for (const c of g.contacts) pts.push(c.p.clone());

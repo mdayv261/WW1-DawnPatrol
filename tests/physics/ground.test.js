@@ -59,7 +59,10 @@ function takeOff(ac) {
 
 // Glide onto the field from `height` m at 1.25 x stall speed with the given
 // sink rate, engine at idle, holding the three-point attitude and steering
-// straight with the rudder on the roll-out, as a pilot would.
+// straight with the rudder on the roll-out, as a pilot would. Once slow, the stick comes fully
+// back to hold the tail down: an aircraft that sits near its stalling angle (the Dr.I) still
+// has the wings carrying much of its weight then, and could lean over onto a wingtip.
+const STICK_BACK = 0.9; // x stall speed
 function land(ac, sinkRate, seconds = 40, height = 3, drift = 0) {
   const sim = new Simulation();
   sim.startOnGround(ac);
@@ -81,6 +84,7 @@ function land(ac, sinkRate, seconds = 40, height = 3, drift = 0) {
     input.yaw = Math.max(-1, Math.min(1, -3 * headingChange(sim, h0) - 6 * -sim.state.angularVelocity.y));
     input.pull = Math.max(-1, Math.min(1, 3 * (ac.gear.groundAngle - a.pitch) - 0.5 * sim.state.angularVelocity.z));
     input.roll = Math.max(-1, Math.min(1, -2 * a.bank - 0.5 * sim.state.angularVelocity.x));
+    if (sim.diag?.onGround && sim.diag.speed < STICK_BACK * vs) input.pull = 1;
     sim.step(DT, input);
     if (sim.crashed) break;
     if (sim.diag.onGround) touched = true;
@@ -111,11 +115,14 @@ describe('ground handling', () => {
         expect(sim.state.chocked).toBe(false);
       });
 
-      it('takes off at full power: lifts off at 1.05-1.35 x stall speed within 250 m', () => {
+      // The Dr.I sits 16.5 degrees nose up, near its stalling angle, so with the tail left down (as
+      // this scripted pilot does) it flies off only just above the stalling speed.
+      const slowest = ac.id === 'dr1' ? 1.02 : 1.05;
+      it(`takes off at full power: lifts off at ${slowest}-1.35 x stall speed within 250 m`, () => {
         const r = takeOff(ac);
         expect(r.crashed).toBeUndefined();
         expect(r.noLiftOff).toBeUndefined();
-        expect(r.speed / r.vs).toBeGreaterThan(1.05);
+        expect(r.speed / r.vs).toBeGreaterThan(slowest);
         expect(r.speed / r.vs).toBeLessThan(1.35);
         expect(r.distance).toBeGreaterThan(50);
         expect(r.distance).toBeLessThan(250);

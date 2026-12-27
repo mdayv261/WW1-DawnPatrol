@@ -314,3 +314,49 @@ describe('two-hand altimeter dials', () => {
   });
 });
 
+describe('the magnetic compass card (black, with white figures and marks)', () => {
+  // Records what is drawn: every fill colour with its text, and every mark's colour.
+  const draw = (heading, style) => {
+    const texts = [];
+    const marks = [];
+    const fills = [];
+    let from = null;
+    let to = null;
+    const ctx = new Proxy({}, {
+      get: (t, k) => ({
+        fillText: (text, x) => texts.push({ text, x, colour: t.fillStyle, size: Number(/(\d+)px/.exec(t.font)[1]) }),
+        fillRect: () => fills.push(t.fillStyle),
+        moveTo: (x, y) => { from = [x, y]; },
+        lineTo: (x, y) => { to = [x, y]; },
+        stroke: () => marks.push({ x: from[0], length: Math.abs(to[1] - from[1]), colour: t.strokeStyle }),
+      }[k] ?? (k in t ? t[k] : () => {})),
+      set: (t, k, v) => { t[k] = v; return true; },
+    });
+    drawInstrument(ctx, 'compass', 300, 200, 100, { heading }, style, AIRCRAFT.camel, {});
+    return { texts, marks: marks.slice(0, -1), line: marks[marks.length - 1], card: fills[1] };
+  };
+
+  for (const style of ['british', 'french', 'german']) {
+    it(`${style}: white on black, figures 20% larger than before (0.55 of the radius), none overlapping`, () => {
+      for (const heading of [0, 44, 315, 359]) {
+        const { texts, marks, line, card } = draw(heading, style);
+        expect(card).toBe('#050505');
+        expect(texts.length).toBeGreaterThanOrEqual(2);
+        for (const t of [...texts, ...marks]) expect(t.colour).toBe('#ffffff');
+        for (const t of texts) expect(t.size).toBe(66);
+        const xs = texts.map((t) => t.x).sort((a, b) => a - b);
+        for (let i = 1; i < xs.length; i++) expect(xs[i] - xs[i - 1]).toBeGreaterThan(66 * 1.2); // two bold digits
+        expect(line.colour).toBe('#d04a2a'); // the red lubber line stays
+      }
+    });
+  }
+
+  it('has a mark every 5 degrees, longest under the figures', () => {
+    const { marks, texts } = draw(0, 'german');
+    const xs = marks.map((m) => m.x).sort((a, b) => a - b);
+    for (let i = 1; i < xs.length; i++) expect(xs[i] - xs[i - 1]).toBeCloseTo((5 * 230) / 60, 6);
+    const longest = Math.max(...marks.map((m) => m.length));
+    for (const t of texts) expect(marks.find((m) => Math.abs(m.x - t.x) < 1e-6).length).toBeCloseTo(longest, 6);
+    expect(marks.filter((m) => m.length > longest - 1e-6)).toHaveLength(texts.length);
+  });
+});

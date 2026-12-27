@@ -73,14 +73,14 @@ export const COCKPITS = {
     // As the SPAD's: a narrow padded brown rim running across the front, arching over the panel (product owner).
     opening: { back: -1.22, front: -0.42, halfWidth: 0.308, rimY: 0.4, rimFrontY: 0.45, rimRadius: 0.018, frontArch: 0.5 }, // 10% wider (product owner)
     floorY: -0.2,
-    decking: { to: 1.4, halfWidth: 0.45, hump: { height: 0.03, halfWidth: 0.25 } },
+    decking: { to: 1.07, halfWidth: 0.45, hump: { height: 0.03, halfWidth: 0.25 } },
     panel: { x: -0.41, topY: 0.47, tilt: 0.05 },
     crashPad: false,
     breechX: -0.48, // the breeches overhang the rim
     gunPads: true, // a padded leather cushion block on each breech's rear cover (product owner)
     gunPosts: { x: -0.45, bottomY: 0.05, barY: 0.27, barHalfWidth: 0.24 }, // the posts the guns stand on, and their cross bar
     windscreen: null,
-    sight: { kind: 'gunRings', x: 1.43, ringRadius: 0.0385 }, // a ring sight on top of each gun, no centre sight; enlarged twice (product owner)
+    sight: { kind: 'gunRings', x: 1.1, ringRadius: 0.0385 }, // a ring sight on top of each gun, no centre sight; enlarged twice (product owner)
     deckFittings: { boltStripX: -0.36, fillerCap: [-0.15, -0.1], rearFitting: -0.37 },
     stick: { x: -0.6 },
     throttle: { x: -0.75, z: -0.215, y: 0.3 },

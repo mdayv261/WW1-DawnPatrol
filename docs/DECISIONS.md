@@ -952,3 +952,15 @@ The propeller's turning angle is followed from the engine speed the flight model
 - **Two panels, one each side of the fuselage,** as on the real aircraft, instead of one slab from tip to tip. The slab passed through the cockpit and hid part of the rev counter.
 - **`wing()` has a `rootGap` option for this** (metres each side of the centre line). The E.IV uses 0.27 of the fuselage width: the wing is near the top of the fuselage, where the sides curve in, so its panels must start that far in for no gap to show. The other aircraft are unchanged.
 - **Drawing only.** The flight model, damage and hit boxes still use the full wing.
+
+## D80. The Fokker Dr.I follows a dimensioned drawing; black compass cards
+- **Shape from S64** (a British wartime drawing with written sizes): triangular tailplane with horned elevators, nearly round rudder, the documented 5.77 m length (the nose was 0.33 m too long) and a short curved tailskid. The same shape as in Country Airfield.
+- **It stands 16.5 degrees nose up, not 11,** because the tailskid is short. This changes ground handling:
+  - It sits near its stalling angle. With the tail left down it lifts off at about 1.04 x stall speed, so the take-off test's lower bound is 1.02 for the Dr.I only. The other five keep 1.05. This describes the aircraft; it is not a safety limit.
+  - Landing with sideways drift, the wings still carry much of the weight at low speed, and a pilot who holds the stick still can put a wingtip down. The landing test's scripted pilot now brings the stick fully back below 0.9 x stall speed, for all six aircraft, as real tailskid pilots did. The crash limits are unchanged.
+  - The take-off swing with auto-rudder grew to 22 degrees, over the test's limit of 20. The auto-rudder's ground gain (`groundRateGain`) went from 3 to 4.5, which steadies all six (5 to 14 degrees). It acts only on the ground.
+- **Hit boxes and crash points follow the drawing.** `src/aircraft/shape.js` is the one place that gives the nose, tailplane and rudder positions; the model, the crash points and the hit boxes all read it. The tailplane's box has the triangle's true area, not the rectangle round it. The other five aircraft come out exactly as before.
+- **The gun muzzles** moved back 0.33 m with the nose.
+- **Protocol version 5.** The messages are the same, but the server and the page must agree on the stance, muzzles and hit boxes, so an old page is told to reload. Publish order as in D78: room server first, then the push.
+- **Compass cards** are black with white figures 20% larger, and now have white marks every 5 degrees (longer at 10, longest at 30). The red line stays.
+- **An outline has one row in AIRCRAFT_DATA.md,** not one for each point; `aircraftCode.test.js` accepts that.

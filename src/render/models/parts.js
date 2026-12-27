@@ -6,7 +6,7 @@
 import {
   BufferGeometry, Float32BufferAttribute, Mesh, BoxGeometry, CylinderGeometry, ConeGeometry,
   CircleGeometry, Group, Shape, ExtrudeGeometry, MeshLambertMaterial, MeshBasicMaterial, Vector3,
-  Quaternion, DoubleSide,
+  Quaternion, DoubleSide, Matrix4,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
@@ -199,7 +199,7 @@ export function clipPolygon(points, hingeX, keepFront) {
 
 // A fin and rudder from one side-profile outline, split at x = hingeX: the
 // fixed fin ahead of it and the rudder behind, as a group hinged about the
-// vertical line through (hingeX, 0). With no fin (the Dr.I) pass a hingeX at
+// vertical line through (hingeX, 0). With no fin (the Nieuport 11) pass a hingeX at
 // or ahead of the front of the outline.
 export function finAndRudder(points, hingeX, thickness, finMaterial, rudderMaterial) {
   const frontPart = clipPolygon(points, hingeX, true);
@@ -220,6 +220,17 @@ export function profile(points, thickness, material, z = 0) {
   points.forEach(([px, py], i) => (i === 0 ? shape.moveTo(px, py) : shape.lineTo(px, py)));
   const g = new ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false, curveSegments: 4 });
   g.translate(0, 0, z - thickness / 2);
+  return new Mesh(g, material);
+}
+
+// A flat surface seen from above: points are [z, x], extruded to `thickness` about y = 0.
+export function planform(points, thickness, material) {
+  const shape = new Shape();
+  points.forEach(([z, x], i) => (i === 0 ? shape.moveTo(z, x) : shape.lineTo(z, x)));
+  const g = new ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false });
+  g.translate(0, 0, -thickness / 2);
+  // The shape's own axes (z, x, thickness) become the model's x forward, y up, z right.
+  g.applyMatrix4(new Matrix4().makeBasis(new Vector3(0, 0, 1), new Vector3(1, 0, 0), new Vector3(0, 1, 0)));
   return new Mesh(g, material);
 }
 

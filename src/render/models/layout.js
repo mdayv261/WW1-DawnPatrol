@@ -2,9 +2,11 @@
 // documented dimensions and the physics undercarriage positions, so a parked
 // aircraft touches the grass where the ground physics says it does.
 
+import { Group } from 'three';
 import { gearGeometry } from '../../physics/ground.js';
+import { noseX } from '../../aircraft/shape.js';
 import { common } from '../../aircraft/common.js';
-import { strut, hinged, nose, cockpitOnly } from './parts.js';
+import { strut, hinged, nose, cockpitOnly, planform, profile } from './parts.js';
 import { COCKPITS, cockpitId } from '../../aircraft/cockpits.js';
 
 // Where the fuselage is split round the cockpit (see fuselageSplit): from the back of the opening
@@ -16,8 +18,8 @@ export function anchors(ac) {
   const g = gearGeometry(ac, common);
   return {
     L,
-    noseX: 0.36 * L, // front of the cowling
-    propX: 0.36 * L + 0.05, // propeller plane, the physics crash point
+    noseX: noseX(ac), // front of the cowling
+    propX: noseX(ac) + 0.05, // propeller plane, the physics crash point
     tailEnd: -0.65 * L, // rear of the fuselage
     contactY: g.contactY,
     mainX: g.mainX,
@@ -73,6 +75,41 @@ export function addSurfaces(group, list, plan, cut, thickness, colors, material,
     group.add(pivot);
     list.push(pivot);
   }
+}
+
+// A flat tailplane and its two elevators, drawn to their true outline (visual.tailplane).
+export function addTailplane(group, list, t, material) {
+  const [hingeX, hingeY] = t.hinge;
+  const mirrored = [...t.fixed].reverse().filter(([z]) => z > 0).map(([z, x]) => [-z, x]);
+  const fixed = planform([...t.fixed, ...mirrored], t.thickness, material);
+  fixed.position.set(hingeX, hingeY, 0);
+  fixed.rotation.z = t.incidence;
+  fixed.userData.part = 'tail';
+  group.add(fixed);
+  // The elevators stop `gap` short of the fixed part: behind its hinge edge, and outboard of its tip.
+  const tip = Math.max(...t.fixed.map(([z]) => z));
+  const clear = ([z, x]) => [z === tip ? z + t.gap : z, x === 0 ? -t.gap : x];
+  for (const side of [-1, 1]) {
+    const pivot = new Group();
+    pivot.position.set(hingeX, hingeY, 0);
+    pivot.userData = { part: 'elevator', side };
+    const surface = planform(t.elevator.map(clear).map(([z, x]) => [side * z, x]), t.thickness, material);
+    surface.rotation.z = t.incidence; // in line with the fixed part when the stick is central
+    pivot.add(surface);
+    group.add(pivot);
+    list.push(pivot);
+  }
+}
+
+// A rudder with no fixed fin, drawn to its true outline (visual.rudder) and turning about its
+// hinge, so any balance area ahead of the hinge swings the opposite way.
+export function addRudder(group, r, material) {
+  const rudder = new Group();
+  rudder.position.set(r.hingeX, 0, 0);
+  rudder.userData.part = 'rudder';
+  rudder.add(profile(r.outline, r.thickness, material));
+  group.add(rudder);
+  return rudder;
 }
 
 // A pair of interplane struts (front and rear) between two wings at spanwise

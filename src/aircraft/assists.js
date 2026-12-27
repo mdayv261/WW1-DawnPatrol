@@ -27,7 +27,7 @@ export const AUTO_RUDDER = {
   integralLimit: 0.6, // the most rudder the summed part may hold (the rotary's steady swing)
   override: 0.02, // pilot rudder beyond this takes over
   minSpeed: 5, // m/s: below this (taxiing) the pilot steers
-  groundRateGain: 3, // on the ground: rudder per rad/s of swing (stops a swing before it becomes a ground loop)
+  groundRateGain: 4.5, // on the ground: rudder per rad/s of swing (stops a swing before it becomes a ground loop)
   smoothing: 0.08, // s: the sideslip it reads is smoothed over about this long
   authority: 0.7, // the most rudder it uses in the air (the pilot has the rest)
   rollRateHold: 0.5, // rad/s: rolling faster than this, the summed part stops building

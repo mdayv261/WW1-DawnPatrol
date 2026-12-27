@@ -6,7 +6,7 @@ import { STARTS, TIMES } from '../game/flow.js';
 
 // Raised whenever a message changes shape, so an old cached page and a new server (or the
 // other way round) refuse each other with "please reload" instead of misunderstanding.
-export const PROTOCOL_VERSION = 4; // 2: M3 (guns in the snapshots); 3: M4 (the results phase); 4: E5 (eras, loadouts, drums, gun count, lower wing)
+export const PROTOCOL_VERSION = 5; // 2: M3 (guns in the snapshots); 3: M4 (the results phase); 4: E5 (eras, loadouts, drums, gun count, lower wing); 5: the Dr.I's true shape (stance, guns, hit boxes), so the page and the server must match
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 4;

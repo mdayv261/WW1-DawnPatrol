@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { AIRCRAFT_LIST, common } from '../src/aircraft/index.js';
 import { hitPoints } from '../src/physics/hitpoints.js';
 import { gearGeometry } from '../src/physics/ground.js';
+import { noseX, rudderExtent } from '../src/aircraft/shape.js';
 
 // The points of an aircraft that crash it against trees and buildings.
 
@@ -22,8 +23,8 @@ describe('aircraft hit points', () => {
       it('reaches the nose, the propeller tips, the tail and every wing tip', () => {
         const maxX = Math.max(...pts.map((p) => p.x));
         const minX = Math.min(...pts.map((p) => p.x));
-        expect(maxX).toBeGreaterThanOrEqual(0.36 * L + 0.05);
-        expect(minX).toBeCloseTo(-0.65 * L, 6);
+        expect(maxX).toBeGreaterThanOrEqual(noseX(ac) + 0.05);
+        expect(minX).toBeCloseTo(ac.visual.rudder ? rudderExtent(ac.visual.rudder).back : -0.65 * L, 6);
         const D = ac.propeller.diameter;
         expect(pts.some((p) => Math.abs(p.y - D / 2) < 1e-9 && p.x > 0.3 * L)).toBe(true); // top blade tip
         expect(pts.some((p) => Math.abs(p.z - D / 2) < 1e-9 && p.x > 0.3 * L)).toBe(true); // side blade tip
