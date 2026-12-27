@@ -1,7 +1,7 @@
 // Albatros D.Va 7161/17 of Jasta 46, as in the Smithsonian. Silhouette: a
 // sesquiplane (narrow lower wing) on V-struts, a deep elliptical plywood
-// fuselage, a large pointed spinner, the radiator in the upper wing and an
-// exhaust pipe up the side. Marking sources: docs/AIRCRAFT_DATA.md.
+// fuselage, a large pointed spinner and the radiator in the upper wing. (No exhaust pipe:
+// it stood in the pilot's view, product owner.) Marking sources: docs/AIRCRAFT_DATA.md.
 
 import { Group } from 'three';
 import * as P from './parts.js';
@@ -47,7 +47,6 @@ export function createAlbatros(ac) {
   group.add(P.fuselageSplit(stations.slice(1), cockpitSpan(ac), wood, 12));
   group.add(P.cone(0.36, SPINNER, green, a.propX + SPINNER / 2, 12)); // spinner
   group.add(P.nose(P.box(0.5, 0.02, 0.36, dark, -0.02 * L, D / 2 - 0.005, 0))); // cockpit opening
-  group.add(P.strut([0.2 * L, D * 0.35, 0.3], [0.02 * L, D * 0.75, 0.26], 0.07, 0.07, metal)); // exhaust pipe
 
   // Sesquiplane: wide upper wing, narrow lower wing.
   const [upper, lower] = wingPlan(ac);

@@ -5,8 +5,7 @@
 // physics steps and supplies the other players' aircraft; everything else is the same.
 
 import { Vector3 } from 'three';
-import { createAircraftMesh, setControlSurfaces, setUpperWingChord, showDrum } from '../render/aircraftMesh.js';
-import { COCKPITS, cockpitId } from '../aircraft/cockpits.js';
+import { createAircraftMesh, setControlSurfaces, narrowUpperWing, showDrum } from '../render/aircraftMesh.js';
 import { createCockpit } from '../render/cockpit.js';
 import { createInstrumentPanel } from '../ui/instrumentPanel.js';
 import { readoutText } from '../ui/instrumentMath.js';
@@ -294,7 +293,7 @@ export function createSession(ctx) {
     s.cockpit.group.visible = inCockpit;
     for (const part of model.hideInCockpit) part.visible = !inCockpit;
     for (const part of model.showInCockpit) part.visible = inCockpit;
-    setUpperWingChord(model, inCockpit ? (COCKPITS[cockpitId(sim.aircraft)].upperWingChord ?? 1) : 1);
+    narrowUpperWing(model, inCockpit);
     if (inCockpit) s.cockpit.animate(sim.surfaces, s.panel.values);
     updateCockpitShadows({
       renderer, sun: parts.sun, size: QUALITY_LEVELS[ctx.quality()]?.shadowMap ?? 0, inCockpit, position, sunDirection: s.sky.sunDirection,

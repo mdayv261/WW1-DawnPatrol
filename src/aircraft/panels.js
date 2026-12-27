@@ -60,28 +60,20 @@ export const PANELS = {
     style: 'german',
     size: [0.506, 0.18], // (E) as the Dr.I's
     instruments: [
-      { kind: 'fuelGauge', x: 0.056, y: 0.66, r: 0.2 }, // petrol gauge (S50); small, placed as on the Dr.I (E)
-      { kind: 'altimeter', x: 0.335, y: 0.55, r: 0.32, turn: 5000 }, // (E) as the Dr.I's (product owner); none was fitted to the AWM aircraft (S50)
-      { kind: 'compass', x: 0.5, y: 0.17, r: 0.13 }, // (S50, "probably"); placed as on the Dr.I (E)
-      { kind: 'airspeed', x: 0.665, y: 0.55, r: 0.32 }, // (S49 had it on the strut); on the panel as on the Dr.I (E)
+      // The small dials stand further in than the Dr.I's, clear of the rim, and the compass is the SPAD's size
+      // (product owner); the two large dials are 9 mm further out to leave room for its square housing.
+      { kind: 'fuelGauge', x: 0.105, y: 0.66, r: 0.2 }, // petrol gauge (S50); small (E)
+      { kind: 'altimeter', x: 0.317, y: 0.55, r: 0.32, turn: 5000 }, // (E) as the Dr.I's (product owner); none was fitted to the AWM aircraft (S50)
+      { kind: 'compass', x: 0.5, y: 0.133, r: 0.2 }, // (S50, "probably"); centred between and above them (E)
+      { kind: 'airspeed', x: 0.683, y: 0.55, r: 0.32 }, // (S49 had it on the strut); on the panel as on the Dr.I (E)
       { kind: 'slip', x: 0.5, y: 0.85, r: 0.1 }, // (E) as on the Dr.I
-      { kind: 'tachometer', x: 0.944, y: 0.66, r: 0.2 }, // Morell (S49, S50); small, placed as on the Dr.I (E)
-    ],
-  },
-  // Fokker E.IV: Herris and Scott (S54) place a fuel gauge between the guns (Boelcke's 123/15), an
-  // altimeter on the port side of the cockpit, and an airspeed vane on the port wing (Parschau's
-  // 122/15). A rev counter on a small board is an estimate. Old-style German dials.
-  e4: {
-    style: 'german',
-    size: [0.24, 0.12], // (E) a small board for the rev counter
-    instruments: [
-      { kind: 'tachometer', x: 0.5, y: 0.5, r: 0.4 }, // (E) not described, but every rotary-engined fighter had one
-      { kind: 'fuelGauge', mount: 'free', at: [-0.3, 0.6, 0], radius: 0.045 }, // between the guns (S54)
-      { kind: 'altimeter', mount: 'free', at: [-0.95, 0.32, -0.27], radius: 0.05, turn: 5000 }, // port side of the cockpit (S54)
-      { kind: 'airspeed', mount: 'free', at: [-0.25, 0.56, -0.75], radius: 0.06 }, // standing on top of the port wing root (S54); the wing's upper surface is at 0.48
+      { kind: 'tachometer', x: 0.895, y: 0.66, r: 0.2 }, // Morell (S49, S50); small (E)
     ],
   },
 };
+// Fokker E.IV: the product owner chose the Albatros's panel. (The period evidence, S54: a fuel gauge between
+// the guns, an altimeter on the port side and an airspeed vane on the port wing; AIRCRAFT_DATA keeps it.)
+PANELS.e4 = PANELS.albatros;
 // Nieuport 11: no source describes its instruments. The product owner chose the Camel's panel.
 PANELS.n11 = PANELS.camel;
 

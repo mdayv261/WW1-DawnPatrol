@@ -3,7 +3,7 @@ import { Raycaster, Vector3, Box3 } from 'three';
 import { rng, tiledNoise, fractal } from '../src/render/cockpit/noise.js';
 import { PATTERNS } from '../src/render/cockpit/textures.js';
 import { createCockpit, eyePosition } from '../src/render/cockpit.js';
-import { createAircraftMesh, setUpperWingChord } from '../src/render/aircraftMesh.js';
+import { createAircraftMesh, narrowUpperWing } from '../src/render/aircraftMesh.js';
 import { wingPlan, wingY } from '../src/render/models/layout.js';
 import { archHeight, fuselageTop, rimHalfWidth } from '../src/render/cockpit/parts.js';
 import { createInstrumentPanel } from '../src/ui/instrumentPanel.js';
@@ -138,7 +138,7 @@ describe('SPAD upper wing in the cockpit view', () => {
     return (lo * 180) / Math.PI;
   };
 
-  it('is shortened from the front, keeping its trailing edge, and goes back to full size outside', () => {
+  it('is half as deep as it was, its front edge about in place, and goes back to full size outside', () => {
     const spad = AIRCRAFT_LIST.find((a) => a.id === 'spad13');
     const model = createAircraftMesh(spad);
     const box = () => {
@@ -147,11 +147,13 @@ describe('SPAD upper wing in the cockpit view', () => {
     };
     const full = box();
     const k = COCKPITS.spad13.upperWingChord;
-    setUpperWingChord(model, k);
+    const chord = full.max.x - full.min.x;
+    narrowUpperWing(model, true);
     const short = box();
     expect(short.max.x - short.min.x).toBeCloseTo((full.max.x - full.min.x) * k, 6);
-    expect(short.min.x).toBeCloseTo(full.min.x, 6); // the trailing edge stays
-    setUpperWingChord(model, 1);
+    expect(k).toBeCloseTo(0.92 / 2, 6); // half what it was (product owner)
+    expect(Math.abs(short.max.x - (full.min.x + chord * 0.92))).toBeLessThan(0.08); // the front edge stays about where it was
+    narrowUpperWing(model, false);
     expect(box().max.x).toBeCloseTo(full.max.x, 6);
   });
 
@@ -159,16 +161,16 @@ describe('SPAD upper wing in the cockpit view', () => {
     const camel = AIRCRAFT_LIST.find((a) => a.id === 'camel');
     const spad = AIRCRAFT_LIST.find((a) => a.id === 'spad13');
     const model = createAircraftMesh(spad);
-    setUpperWingChord(model, COCKPITS.spad13.upperWingChord);
+    narrowUpperWing(model, true);
     expect(Math.abs(lowestAngle(spad, model) - lowestAngle(camel, createAircraftMesh(camel)))).toBeLessThan(0.5);
   });
 
-  it('in the cockpit view its struts reach up into the shortened wing (and the full-size ones are hidden)', () => {
+  it('in the cockpit view its struts reach up into the narrowed wing (and the full-size ones are hidden)', () => {
     const spad = AIRCRAFT_LIST.find((a) => a.id === 'spad13');
     const model = createAircraftMesh(spad);
     const upper = wingPlan(spad)[0];
     const k = COCKPITS.spad13.upperWingChord;
-    const te = upper.x - upper.chord / 2;
+    const te = upper.x - upper.chord / 2 + upper.chord * COCKPITS.spad13.upperWingRear;
     const le = te + upper.chord * k;
     const twins = model.showInCockpit.filter((o) => o.userData.part === 'cockpitStrut');
     expect(twins).toHaveLength(12); // 8 interplane and 4 cabane struts
@@ -248,7 +250,7 @@ describe('gun heights', () => {
 });
 
 describe('narrow brown rims that arch over the front of the cockpit', () => {
-  for (const id of ['camel', 'spad13', 'dr1', 'albatros', 'n11']) {
+  for (const id of ['camel', 'spad13', 'dr1', 'albatros', 'n11', 'e4']) {
     it(`${id}: clears the tops of every dial below it, and there is no crash pad`, () => {
       const ac = ALL_AIRCRAFT.find((a) => a.id === id);
       const { model } = build(ac);
@@ -259,11 +261,11 @@ describe('narrow brown rims that arch over the front of the cockpit', () => {
       for (const i of PANELS[id].instruments) {
         if (i.mount) continue;
         const z = (i.x - 0.5) * pw;
-        const top = c.panel.topY - i.y * ph + i.r * ph * 1.12; // the bezel's top
+        const top = c.panel.topY - i.y * ph + i.r * ph * (i.kind === 'compass' ? 0.75 : 1.12); // the top of the bezel, or of the compass's box (gauges.js)
         expect(archHeight(model.stations, c.opening, z) - c.opening.rimRadius, i.kind).toBeGreaterThan(top);
-        // On the Dr.I (and the Albatros, whose panel is the same) its sides also stay inside the rim's sides (product owner). (The Camel's pulsator, signed off
+        // On the Dr.I (and the Albatros and E.IV) its sides also stay inside the rim's sides (product owner). (The Camel's pulsator, signed off
         // as it is, tucks 5 mm under its rim.)
-        if (id === 'dr1' || id === 'albatros') expect(Math.abs(z) + i.r * ph * 1.12, i.kind).toBeLessThan(rimHalfWidth(model.stations, c.opening, c.opening.front) - c.opening.rimRadius);
+        if (['dr1', 'albatros', 'e4'].includes(id)) expect(Math.abs(z) + i.r * ph * 1.12, i.kind).toBeLessThan(rimHalfWidth(model.stations, c.opening, c.opening.front) - c.opening.rimRadius);
       }
       expect(c.opening.frontArch + c.opening.rimRadius).toBeLessThan(ac.cockpit.eyeAbove); // below the line of sight
       // Where it runs under the gun breeches (front to back they overlap: the Dr.I), it passes beneath them.
@@ -366,71 +368,5 @@ describe('wing undersides', () => {
       for (let k = 0; k < 3; k++) for (let ch = 0; ch < 3; ch++) expect(col.getComponent(i + k, ch)).toBeCloseTo(want[ch], 3);
     }
     expect(under).toBeGreaterThan(10);
-  });
-});
-
-describe("the Fokker E.IV's wing", () => {
-  const e4 = ALL_AIRCRAFT.find((a) => a.id === 'e4');
-  const { model, cockpit } = build(e4);
-  const wings = [];
-  model.group.updateMatrixWorld(true);
-  cockpit.group.updateMatrixWorld(true);
-  model.group.traverse((o) => { if (o.isMesh && o.userData.part === 'wing') wings.push(o); });
-
-  it('is two panels fixed to the fuselage sides: none of it is between the pilot and any dial', () => {
-    const { x, y, z } = eyePosition(e4);
-    const eye = new Vector3(x, y, z ?? 0);
-    const gauges = [];
-    cockpit.group.traverse((o) => { if (o.name === 'gauge') gauges.push(o); });
-    expect(wings).toHaveLength(1);
-    expect(gauges).toHaveLength(PANELS.e4.instruments.length);
-    for (const g of gauges) {
-      const b = bounds(g);
-      const c = b.getCenter(new Vector3());
-      // The middle of the dial, and near its top, bottom and sides.
-      for (const [dy, dz] of [[0, 0], [0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]]) {
-        const to = new Vector3(c.x, c.y + dy * (b.max.y - b.min.y), c.z + dz * (b.max.z - b.min.z)).sub(eye);
-        const ray = new Raycaster(eye, to.clone().normalize(), 0, to.length() - 0.05);
-        expect(ray.intersectObjects(wings, false), `dial at ${c.toArray().map((v) => v.toFixed(2))}`).toHaveLength(0);
-      }
-    }
-  });
-
-  it('the airspeed indicator stands on top of the port wing root, in plain sight', () => {
-    const i = PANELS.e4.instruments.find((d) => d.kind === 'airspeed');
-    const [x, y, z] = i.at;
-    const top = new Raycaster(new Vector3(x, 2, z), new Vector3(0, -1, 0)).intersectObjects(wings, false)[0].point.y;
-    expect(y - i.radius).toBeGreaterThan(top); // above the wing
-    expect(y - i.radius).toBeLessThan(top + 0.04); // and close to it
-    // Nothing else solid in the way: the parts shown in the cockpit view.
-    const solid = [];
-    const hidden = new Set(model.hideInCockpit);
-    const add = (o) => { if (!hidden.has(o)) { if (o.isMesh && !o.material.transparent) solid.push(o); o.children.forEach(add); } };
-    add(model.group);
-    add(cockpit.group);
-    const e = eyePosition(e4);
-    const eye = new Vector3(e.x, e.y, e.z ?? 0);
-    const to = new Vector3(x, y, z).sub(eye);
-    expect(new Raycaster(eye, to.clone().normalize(), 0, to.length() - 0.08).intersectObjects(solid, false)).toHaveLength(0);
-  });
-
-  it('leaves no gap at the roots: each panel starts inside the fuselage, at the height of the wing', () => {
-    // The wing is near the top of the fuselage, where the sides curve in, so the widest point is no guide.
-    const pos = wings[0].geometry.attributes.position;
-    const [plan] = wingPlan(e4);
-    const points = Array.from({ length: pos.count }, (_, k) => new Vector3().fromBufferAttribute(pos, k));
-    const root = Math.min(...points.map((p) => Math.abs(p.z)));
-    expect(root).toBeGreaterThan(0.12); // clear of the instrument board (0.24 m wide)
-    const body = [];
-    model.group.traverse((o) => { if (o.isMesh && !wings.includes(o)) body.push(o); });
-    const down = new Vector3(0, -1, 0);
-    for (const s of [-1, 1]) {
-      const under = points.filter((p) => Math.abs(p.z - s * root) < 1e-4 && p.y < plan.y - 0.01); // the underside of the root
-      expect(under.length).toBeGreaterThan(0);
-      for (const p of under) {
-        const top = new Raycaster(new Vector3(p.x, 2, p.z), down).intersectObjects(body, false).filter((h) => h.point.y < plan.y + 0.05)[0];
-        expect(top.point.y).toBeGreaterThan(p.y); // the fuselage skin is above it, so the end is buried
-      }
-    }
   });
 });

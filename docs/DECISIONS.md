@@ -981,3 +981,10 @@ The propeller's turning angle is followed from the engine speed the flight model
 ## D83. The SPAD XIII's compass is larger and sits between the tops of the two main dials
 - **Product owner's choice.** It is the size of the Nieuport's compass (72 mm, was 50 mm), centred level with the tops of the tachometer and airspeed dials. No source for the real layout was found.
 - **The other dials stand up to 18 mm further out,** because the compass's square housing would otherwise overlap the two large dials. Their sizes are unchanged.
+
+## D84. Clearer views and panels: SPAD wing, Albatros panel, and the Albatros's cockpit in the Fokker E.IV
+- **Product owner's choices,** made first in the Country Airfield game and carried over here. Drawing only: flight, hit boxes and gun positions are identical, so the room server needs no update.
+- **SPAD XIII:** in the cockpit view the top wing is drawn half as deep front to back (0.46 of its true chord, was 0.92). The front part is kept, because the rear edge is almost over the pilot's head and would still fill the top of the view. The struts reach the narrower wing; outside it is full size.
+- **Albatros D.V:** the fuel and rev-counter dials stand 25 mm further in, clear of the rim. The compass is the SPAD's size (72 mm). The two large dials moved 9 mm outward, because the compass's square housing would otherwise overlap them. The square exhaust pipe that stood up beside the front right strut is gone.
+- **Fokker E.IV:** the Albatros's cockpit and panel, moved by the difference between the pilots' eyes (0.2 m back, 0.11 m up) so that they look the same from the seat. This replaces the sourced positions of the fuel gauge, altimeter and airspeed vane (S54), which `AIRCRAFT_DATA.md` keeps in its notes. The guns and their ring sights stay the Fokker's.
+- **The E.IV's decking swells up to the rim** and fades into the nose, since its flat top is lower than the Albatros's. The wing panels start just outside the cockpit's walls; their inner ends are drawn from outside only.

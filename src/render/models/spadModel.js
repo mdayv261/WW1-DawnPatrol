@@ -6,7 +6,7 @@
 import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
-import { cockpitSpan, cockpitStrutTwins, anchors, wingPlan, wingY, strutBay, addSurfaces } from './layout.js';
+import { cockpitSpan, cockpitStrutTwins, cockpitWing, anchors, wingPlan, wingY, strutBay, addSurfaces } from './layout.js';
 import { COCKPITS } from '../../aircraft/cockpits.js';
 
 const GREEN = 0x56633a; // upper surfaces and body (Smithsonian: green and brown camouflage)
@@ -49,7 +49,8 @@ export function createSpad(ac) {
   const AILERON = { from: 0.5, to: 0.88, depth: 0.27 }; // upper wing only (an assumption: no source found)
   // The upper wing and its ailerons in their own group, so the cockpit view can narrow it (see COCKPITS).
   const upperWing = new Group();
-  upperWing.userData.trailingX = upper.x - upper.chord / 2;
+  const drawn = cockpitWing(upper, COCKPITS.spad13);
+  upperWing.userData.cockpitWing = drawn;
   upperWing.add(P.wing({ ...upper, thickness: 0.08, tip: 'round', colors: wingColours, material: wingMat, cuts: [AILERON] }));
   addSurfaces(upperWing, controls.ailerons, upper, AILERON, 0.08, wingColours, wingMat, 'aileron');
   group.add(upperWing);
@@ -63,7 +64,7 @@ export function createSpad(ac) {
   }
   for (const m of struts) group.add(m);
   // The cockpit view draws the upper wing shorter: struts there that reach into the shortened wing.
-  for (const m of cockpitStrutTwins(struts, upper, COCKPITS.spad13.upperWingChord, wood)) group.add(m);
+  for (const m of cockpitStrutTwins(struts, upper, drawn, wood)) group.add(m);
 
   // Tail: rounded tailplane, fin and rudder.
   const tailPlan = { x: -0.55 * L, y: 0.05, span: v.tailSpan, chord: v.tailChord, dihedral: 0 };

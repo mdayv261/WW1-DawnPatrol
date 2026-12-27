@@ -131,18 +131,24 @@ export function strutBay(upper, lower, z, material, { spread = 0.25, chordwise =
   return out;
 }
 
-// For an aircraft whose upper wing the cockpit view draws shorter (COCKPITS: upperWingChord, kept
-// at its trailing edge), each strut up to that wing gets a twin shown only in the cockpit view,
-// whose top end moves with the shortened wing and goes up into it (to its centre line); the
-// original is hidden there. struts: meshes made by strut(); k: the upper wing's depth in the
-// cockpit view; returns the twins (add them to the model).
-export function cockpitStrutTwins(struts, upper, k, material) {
-  const te = upper.x - upper.chord / 2;
+// Where the cockpit view draws the upper wing (COCKPITS: upperWingChord and upperWingRear): a point at
+// x on the true wing is drawn at x * scale + shift.
+export function cockpitWing(upper, cockpit) {
+  const scale = cockpit.upperWingChord ?? 1;
+  const trailing = upper.x - upper.chord / 2;
+  return { scale, shift: trailing * (1 - scale) + upper.chord * (cockpit.upperWingRear ?? 0) };
+}
+
+// For an aircraft whose upper wing the cockpit view draws narrower, each strut up to that wing gets a
+// twin shown only in the cockpit view, whose top end moves with the narrowed wing and goes up into it
+// (to its centre line); the original is hidden there. struts: meshes made by strut(); drawn: from
+// cockpitWing(); returns the twins (add them to the model).
+export function cockpitStrutTwins(struts, upper, { scale, shift }, material) {
   return struts.map((m) => {
     nose(m);
     const [a, b] = m.userData.ends;
     const [low, high] = a[1] < b[1] ? [a, b] : [b, a];
-    const top = [te + (high[0] - te) * k, wingY(upper, high[2]), high[2]];
+    const top = [high[0] * scale + shift, wingY(upper, high[2]), high[2]];
     const p = m.geometry.parameters;
     const twin = cockpitOnly(strut(low, top, p.height, p.depth, material));
     twin.userData.part = 'cockpitStrut';

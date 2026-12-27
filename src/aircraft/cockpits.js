@@ -25,8 +25,9 @@
 // crashPad: false leaves out the leather pad above the panel. deckFittings: bolted strip, filler cap
 //   and a round fitting on the decking.
 // stick: x of the control column's foot; throttle: the lever's pivot on the left wall.
-// upperWingChord: in the cockpit view only, the upper wing is drawn this share of its depth
-//   front to back, keeping its trailing edge (nearest the pilot) in place. Optional; 1 when absent.
+// upperWingChord, upperWingRear: in the cockpit view only, the upper wing is drawn narrower front to
+//   back, to hide less of the view. Shares of its true chord: how deep it is drawn, and how far ahead of
+//   the true trailing edge its rear edge stands. Optional; the full wing when absent.
 
 export const COCKPITS = {
   camel: {
@@ -48,8 +49,10 @@ export const COCKPITS = {
     },
   },
   spad13: {
-    upperWingChord: 0.92, // product owner: look like the Camel's from the seat. Its leading edge is then 6.0 degrees above
-    // the sight line, as the Camel's is, and its trailing edge stays above the top of the view (no sky above it)
+    // Product owner: half as deep as it was (0.92), so it blocks less of the view. Seen from the
+    // seat its lower edge stays about where it was, 6 degrees above the sight line, with open sky behind it.
+    upperWingChord: 0.46,
+    upperWingRear: 0.42,
     // As the Camel's: a narrow padded rim running across the front, arching over the panel (product owner).
     opening: { back: -1.12, front: -0.22, halfWidth: 0.27, rimY: 0.38, rimFrontY: 0.43, rimRadius: 0.018, frontArch: 0.485 },
     floorY: -0.2,
@@ -107,24 +110,25 @@ export const COCKPITS = {
       bezel: 0x7d7d78, plywood: [0xc06a2c, 0x8a4418], // the Dr.I's varnished panel (product owner)
     },
   },
-  // Fokker E.IV (Early War). Herris and Scott (S54): the guns side by side on the decking with the fuel
-  // gauge in a housing between them, the altimeter on the port side of the cockpit, a dark interior; a
-  // turtle-deck behind (Weyl, S56). Positions are estimates fitted to the model.
+  // Fokker E.IV (Early War): the Albatros's cockpit (product owner), moved by the difference between the two
+  // pilots' eyes (0.2 m back and 0.11 m up), so that it looks the same from the seat. The guns stay forward on
+  // the decking as Herris and Scott (S54) show them, with their own ring sights. The Fokker's flat top is lower
+  // than the rim, so the decking swells up to meet it (the hump) and fades into the nose.
   e4: {
-    opening: { back: -1.42, front: -0.6, halfWidth: 0.3, rimY: 0.47, rimFrontY: 0.5, rimRadius: 0.018 },
-    floorY: -0.25,
-    decking: { to: 1.9, halfWidth: 0.37, hump: { height: 0.04, halfWidth: 0.24 } },
-    panel: { x: -0.6, topY: 0.52, tilt: 0.05 },
+    opening: { back: -1.48, front: -0.54, halfWidth: 0.29, rimY: 0.55, rimFrontY: 0.59, rimRadius: 0.018, frontArch: 0.62 },
+    floorY: -0.09,
+    decking: { to: 1.9, halfWidth: 0.37, hump: { height: 0.13, halfWidth: 0.29, fade: [-0.5, 0.2] } },
+    panel: { x: -0.53, topY: 0.59, tilt: 0.08 },
     crashPad: false,
     breechX: -0.25, // the guns lie forward on the decking, ahead of the windscreen
-    windscreen: { kind: 'small', x: -0.42, halfWidth: 0.13, baseY: 0.6, height: 0.09 },
+    windscreen: { kind: 'small', x: -0.35, halfWidth: 0.16, baseY: 0.585, height: 0.135 },
     sight: { kind: 'gunRings', x: 1.6, ringRadius: 0.0385 }, // a ring sight on the guns (S54: sights varied, one had a ring on its gun)
-    stick: { x: -0.78 },
-    throttle: { x: -0.98, z: -0.24, y: 0.32 },
+    stick: { x: -0.7 },
+    throttle: { x: -0.9, z: -0.245, y: 0.43 },
     style: {
-      leather: 0x5a3a22, walls: 'linen', wallColour: 0x9e9070, frame: 'tube', frameColour: 0x5c6266, // dark inside (S54)
-      decking: 0x9ca1a6, deckingPattern: 'paint', // aluminium decking ahead, as the cowling
-      bezel: 0x7d7d78, plywood: [0xa8743e, 0x6e4626],
+      leather: 0x6e4428, walls: 'plywood', wallColour: 0xb08850, frame: 'wood',
+      decking: 0x9ca1a6, deckingPattern: 'bare', // aluminium decking ahead, as the cowling
+      bezel: 0x7d7d78, plywood: [0xc06a2c, 0x8a4418],
     },
   },
   // Nieuport 11 (Early War): the Camel's cockpit (product owner; no source describes the original).

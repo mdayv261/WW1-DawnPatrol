@@ -6,9 +6,15 @@ Read this at the start of every session.
 
 **Early War add-on (E1-E6): published 18 Oct 2026.**
 
+## SPAD wing, Albatros panel, E.IV cockpit (D84), 27 Dec 2026
+
+**Done:** the SPAD's top wing is a slim bar in the cockpit view; the Albatros's small dials clear the rim, its compass is larger and its exhaust pipe is gone; the Fokker E.IV has the Albatros's cockpit and panel. Drawing only. **Left to do:** push to publish (needs the product owner's permission); the room server needs no update.
+
+**To test in the browser:** Late War, fly the SPAD XIII and the Albatros D.V; Early War, fly the Fokker E.IV, with two guns and with Immelmann's three. Look ahead, up and to both sides.
+
 ## SPAD XIII compass (D83), 27 Dec 2026
 
-**Done:** the compass is the size of the Nieuport's and sits between the tops of the RPM and airspeed dials. The dials beside it moved outward slightly to make room. Drawing only. **Left to do:** push to publish (needs the product owner's permission).
+**Done:** the compass is the size of the Nieuport's and sits between the tops of the RPM and airspeed dials. The dials beside it moved outward slightly to make room. Drawing only. **Published 27 Dec 2026** (9571110).
 
 **To test in the browser:** Late War, fly the SPAD XIII and look at the panel.
 
