@@ -7,6 +7,8 @@ import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
 import { cockpitSpan, anchors, wingPlan, wingY, addSurfaces, tailskid } from './layout.js';
+import { COCKPITS } from '../../aircraft/cockpits.js';
+import { addRudderHorns } from './rudderCables.js';
 
 const WOOD = 0xb98c52; // natural plywood fuselage
 const GREEN = 0x3e6a38; // nose and tail (Jasta 46)
@@ -44,7 +46,7 @@ export function createAlbatros(ac) {
   ];
   // The nose (cowling panels) is green, the rest natural wood: two lofts.
   group.add(P.fuselage(stations.slice(0, 2), green, 12));
-  group.add(P.fuselageSplit(stations.slice(1), cockpitSpan(ac), wood, 12));
+  group.add(P.fuselageSplit(stations.slice(1), cockpitSpan(ac), wood, 12, COCKPITS.albatros.opening.halfWidth));
   group.add(P.cone(0.36, SPINNER, green, a.propX + SPINNER / 2, 12)); // spinner
   group.add(P.nose(P.box(0.5, 0.02, 0.36, dark, -0.02 * L, D / 2 - 0.005, 0))); // cockpit opening
 
@@ -79,6 +81,7 @@ export function createAlbatros(ac) {
   group.add(tailSurfaces.fin);
   group.add(tailSurfaces.rudder);
   controls.rudder = tailSurfaces.rudder;
+  const rudderCables = addRudderHorns(group, controls.rudder, COCKPITS.albatros.rudderHorns, dark);
   const band = P.box(0.3, 0.14, 0.05, P.lambert(YELLOW), -0.3, fh * 0.45, 0); // yellow band across the rudder
   controls.rudder.add(band);
 
@@ -104,5 +107,5 @@ export function createAlbatros(ac) {
 
   const prop = P.propeller(ac.propeller.diameter, a.propX, P.lambert(0x6b4b2a), { hub: 0.12, chord: 0.18 });
   group.add(prop);
-  return { group, prop, controls, stations: stations.slice(1) };
+  return { group, prop, controls, stations: stations.slice(1), rudderCables };
 }

@@ -8,6 +8,7 @@ import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
 import { cockpitSpan, anchors, wingPlan, wingY, addSurfaces, tailskid } from './layout.js';
+import { addRudderHorns } from './rudderCables.js';
 import { decking } from '../cockpit/parts.js';
 import { COCKPITS } from '../../aircraft/cockpits.js';
 import { gunMounts } from '../../weapons/mounts.js';
@@ -43,7 +44,7 @@ export function createE4(ac) {
     { x: -0.45 * L, w: W * 0.36, h: D * 0.42, y: 0.08, p: 4 },
     { x: a.tailEnd, w: 0.06, h: 0.14, y: 0.1 },
   ];
-  group.add(P.fuselageSplit(stations, cockpitSpan(ac), linen, 10));
+  group.add(P.fuselageSplit(stations, cockpitSpan(ac), linen, 10, COCKPITS.e4.opening.halfWidth));
   // The horseshoe cowling, cut away underneath so petrol could not collect (S55): a dark slot shows the gap.
   group.add(P.cylinderX(cd / 2, cd / 2 * 0.96, 0.55, metal, a.noseX - 0.27, 0.02));
   group.add(P.box(0.5, 0.05, cd * 0.42, dark, a.noseX - 0.27, -cd / 2 + 0.02, 0));
@@ -92,6 +93,7 @@ export function createE4(ac) {
   const rudder = P.finAndRudder([[-0.56 * L, 0.1], [-0.58 * L, fh * 0.7], [-0.61 * L, fh + 0.05], [-0.645 * L, fh * 0.95], [-0.655 * L, fh * 0.5], [-0.65 * L, -0.1], [-0.62 * L, -0.15]], -0.555 * L, 0.035, linen, linen);
   group.add(rudder.rudder);
   controls.rudder = rudder.rudder;
+  const rudderCables = addRudderHorns(group, controls.rudder, COCKPITS.e4.rudderHorns, dark);
 
   // Steel-tube undercarriage, with the lower pylon (S55).
   for (const s of [-1, 1]) {
@@ -119,5 +121,5 @@ export function createE4(ac) {
 
   const prop = P.propeller(ac.propeller.diameter, a.propX, P.lambert(0x6b4b2a), { hub: 0.13, chord: 0.17 });
   group.add(prop);
-  return { group, prop, controls, stations };
+  return { group, prop, controls, stations, rudderCables };
 }

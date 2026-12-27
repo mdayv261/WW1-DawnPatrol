@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { Box3, Vector3 } from 'three';
-import { AIRCRAFT } from '../src/aircraft/index.js';
+import { Box3, Raycaster, Vector3 } from 'three';
+import { ALL_AIRCRAFT } from '../src/aircraft/index.js';
 import { COCKPITS } from '../src/aircraft/cockpits.js';
 import { PANELS } from '../src/aircraft/panels.js';
 import { createAircraftMesh } from '../src/render/aircraftMesh.js';
@@ -10,17 +10,19 @@ import { rudderBar } from '../src/render/cockpit/rudderBar.js';
 import { fuselageAt } from '../src/render/models/parts.js';
 import { createInstrumentPanel } from '../src/ui/instrumentPanel.js';
 
-// The Camel's instrument board stops below its lowest dial; under it the pilot sees the rudder bar (D88).
+// Every aircraft's instrument board stops below its lowest dial; under it the pilot sees the rudder bar (D88, D89).
 
-const ac = AIRCRAFT.camel;
-const c = COCKPITS.camel;
-const built = createAircraftMesh(ac);
-const cockpit = createCockpit(ac, createInstrumentPanel(ac), built);
-const eye = eyePosition(ac);
-const [, high] = PANELS.camel.size;
-const lowestDial = c.panel.topY - Math.max(...PANELS.camel.instruments.map((i) => (i.y + i.r) * high));
+// The part a mesh belongs to: its own tag, or that of the group it moves with.
+const partOf = (o) => (o ? o.userData.part ?? partOf(o.parent) : '');
 
-describe("the Camel's rudder bar", () => {
+describe.each(ALL_AIRCRAFT.map((ac) => [ac.id, ac]))('rudder bar: %s', (id, ac) => {
+  const c = COCKPITS[id];
+  const built = createAircraftMesh(ac);
+  const cockpit = createCockpit(ac, createInstrumentPanel(ac), built);
+  const eye = eyePosition(ac);
+  const [, high] = PANELS[id].size;
+  const lowestDial = c.panel.topY - Math.max(...PANELS[id].instruments.map((i) => (i.y + i.r) * high));
+
   it('the board is cut off below its lowest dial, with a little to spare', () => {
     const b = c.panel.bottomY;
     expect(lowestDial - b).toBeGreaterThan(0.015);
@@ -69,6 +71,25 @@ describe("the Camel's rudder bar", () => {
         const front = cable.localToWorld(new Vector3(0.5, 0, 0));
         const hull = fuselageAt(built.stations, front.x);
         expect(Math.abs(front.z)).toBeLessThan(hull.w / 2 + 0.01); // into the fuselage's side
+      }
+    }
+  });
+
+  it('outside, no cable passes through the tailplane or elevators, at full stick and rudder', () => {
+    const { rudderCables, controls } = built;
+    const tail = [];
+    built.group.traverse((o) => { if (o.isMesh && ['tail', 'elevator'].includes(partOf(o))) tail.push(o); });
+    expect(tail.length).toBeGreaterThan(1);
+    for (const pull of [-0.44, 0, 0.44]) for (const angle of [-0.44, 0, 0.44]) {
+      for (const e of controls.elevators) e.rotation.z = pull;
+      controls.rudder.rotation.y = angle;
+      rudderCables.update(angle);
+      built.group.updateMatrixWorld(true);
+      for (const cable of rudderCables.cables) {
+        const from = cable.localToWorld(new Vector3(-0.5, 0, 0));
+        const run = cable.localToWorld(new Vector3(0.5, 0, 0)).sub(from);
+        const ray = new Raycaster(from, run.clone().normalize(), 0, run.length());
+        expect(ray.intersectObjects(tail, false)).toEqual([]);
       }
     }
   });

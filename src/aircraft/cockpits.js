@@ -67,7 +67,9 @@ export const COCKPITS = {
     opening: { back: -1.12, front: -0.22, halfWidth: 0.27, rimY: 0.38, rimFrontY: 0.43, rimRadius: 0.018, frontArch: 0.485 },
     floorY: -0.2,
     decking: { to: 1.6, halfWidth: 0.32, hump: { height: 0.05, halfWidth: 0.26 } },
-    panel: { x: -0.2, topY: 0.44, tilt: 0.12 },
+    panel: { x: -0.2, topY: 0.44, tilt: 0.12, bottomY: 0.237 },
+    rudderBar: { x: 0, y: -0.08, halfWidth: 0.21, travel: 0.35, cableTo: [-1.1, -0.04, 0.19], footwellTo: 0.34 },
+    rudderHorns: { y: 0.2, halfWidth: 0.14, entry: [-2.62, 0.06, 0.115] },
     crashPad: false, // as the Camel (product owner)
     breechX: -0.18,
     windscreen: { kind: 'small', x: 0.1, halfWidth: 0.13, baseY: 0.57, height: 0.1 }, // above the guns, as on the Camel, so the glass is not in front of them
@@ -87,11 +89,13 @@ export const COCKPITS = {
     opening: { back: -1.22, front: -0.42, halfWidth: 0.308, rimY: 0.4, rimFrontY: 0.45, rimRadius: 0.018, frontArch: 0.5 }, // 10% wider (product owner)
     floorY: -0.2,
     decking: { to: 1.07, halfWidth: 0.45, hump: { height: 0.03, halfWidth: 0.25 } },
-    panel: { x: -0.41, topY: 0.47, tilt: 0.05 },
+    panel: { x: -0.41, topY: 0.47, tilt: 0.05, bottomY: 0.269 },
+    rudderBar: { x: -0.19, y: -0.08, halfWidth: 0.235, travel: 0.35, cableTo: [-1.2, -0.04, 0.2], footwellTo: 0.15 },
+    rudderHorns: { y: 0.29, halfWidth: 0.14, entry: [-1.9, 0.235, 0.15] },
     crashPad: false,
     breechX: -0.48, // the breeches overhang the rim
     gunPads: true, // a padded leather cushion block on each breech's rear cover (product owner)
-    gunPosts: { x: -0.45, bottomY: 0.05, barY: 0.27, barHalfWidth: 0.24 }, // the posts the guns stand on, and their cross bar
+    gunPosts: { x: -0.45, bottomY: 0.25, barY: 0.27, barHalfWidth: 0.302 }, // the posts the guns stand on, and their cross bar from wall to wall (clear of the pedals below)
     windscreen: null,
     sight: { kind: 'gunRings', x: 1.1, ringRadius: 0.0385 }, // a ring sight on top of each gun, no centre sight; enlarged twice (product owner)
     deckFittings: { boltStripX: -0.36, fillerCap: [-0.15, -0.1], rearFitting: -0.37 },
@@ -108,7 +112,9 @@ export const COCKPITS = {
     opening: { back: -1.28, front: -0.34, halfWidth: 0.29, rimY: 0.44, rimFrontY: 0.48, rimRadius: 0.018, frontArch: 0.51 }, // wide enough to clear the panel's small dials
     floorY: -0.2,
     decking: { to: 1.7, halfWidth: 0.45, hump: null },
-    panel: { x: -0.33, topY: 0.48, tilt: 0.08 },
+    panel: { x: -0.33, topY: 0.48, tilt: 0.08, bottomY: 0.279 },
+    rudderBar: { x: -0.1, y: -0.08, halfWidth: 0.225, travel: 0.35, cableTo: [-1.26, -0.04, 0.22], footwellTo: 0.24 },
+    rudderHorns: { y: 0.25, halfWidth: 0.14, entry: [-2.9, 0.08, 0.135] },
     crashPad: false, // as the SPAD (product owner)
     breechX: -0.3,
     windscreen: { kind: 'small', x: -0.15, halfWidth: 0.16, baseY: 0.51, height: 0.1 },
@@ -128,7 +134,9 @@ export const COCKPITS = {
     opening: { back: -1.48, front: -0.54, halfWidth: 0.29, rimY: 0.55, rimFrontY: 0.59, rimRadius: 0.018, frontArch: 0.62 },
     floorY: -0.09,
     decking: { to: 1.9, halfWidth: 0.37, hump: { height: 0.13, halfWidth: 0.29, fade: [-0.5, 0.2] } },
-    panel: { x: -0.53, topY: 0.59, tilt: 0.08 },
+    panel: { x: -0.53, topY: 0.59, tilt: 0.08, bottomY: 0.389 },
+    rudderBar: { x: -0.3, y: 0.03, halfWidth: 0.225, travel: 0.35, cableTo: [-1.46, 0.07, 0.22], footwellTo: 0.04 },
+    rudderHorns: { y: 0.4, halfWidth: 0.14, entry: [-2.9, 0.2, 0.165] },
     crashPad: false,
     breechX: -0.25, // the guns lie forward on the decking, ahead of the windscreen
     windscreen: { kind: 'small', x: -0.35, halfWidth: 0.16, baseY: 0.585, height: 0.135 },
@@ -149,7 +157,9 @@ export const COCKPITS = {
     opening: { back: -1.01, front: -0.09, halfWidth: 0.25, rimY: 0.31, rimFrontY: 0.36, rimRadius: 0.018, frontArch: 0.42 },
     floorY: -0.31,
     decking: { to: 1.64, halfWidth: 0.5, hump: null }, // up to the cowling, whose shape the nose grows into (nieuport11Model.js)
-    panel: { x: -0.07, topY: 0.38, tilt: 0.1 },
+    panel: { x: -0.07, topY: 0.38, tilt: 0.1, bottomY: 0.16 },
+    rudderBar: { x: 0.15, y: -0.19, halfWidth: 0.2, travel: 0.35, cableTo: [-0.99, -0.15, 0.18], footwellTo: 0.49 },
+    rudderHorns: { y: 0.23, halfWidth: 0.14, entry: [-2.3, 0.08, 0.12] },
     crashPad: false,
     breechX: -0.03,
     windscreen: { kind: 'small', x: 0.19, halfWidth: 0.12, baseY: 0.37, height: 0.32 }, // standing on the decking, its top level with the Camel's

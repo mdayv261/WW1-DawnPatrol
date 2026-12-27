@@ -8,6 +8,7 @@ import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
 import { cockpitSpan, anchors, wingPlan, wingY, addSurfaces, tailskid } from './layout.js';
+import { addRudderHorns } from './rudderCables.js';
 import { gunMounts } from '../../weapons/mounts.js';
 import { COCKPITS } from '../../aircraft/cockpits.js';
 import { decking } from '../cockpit/parts.js';
@@ -48,7 +49,7 @@ export function createN11(ac) {
     { x: a.tailEnd, w: 0.06, h: 0.14, y: 0.08 },
   ];
   group.add(P.fuselage(stations.filter((s) => s.x >= NOSE_END * L), metal, 16));
-  group.add(P.fuselageSplit(stations.filter((s) => s.x <= NOSE_END * L), cockpitSpan(ac), dope, 12));
+  group.add(P.fuselageSplit(stations.filter((s) => s.x <= NOSE_END * L), cockpitSpan(ac), dope, 12, COCKPITS.n11.opening.halfWidth));
   // The horseshoe cowling, open underneath (Sheps, Shavrov). The nose's swelling sides stand for its cheek panels.
   group.add(P.cylinderX(cd / 2, cd / 2 * 0.95, 0.42, metal, a.noseX - 0.2, 0.02));
   group.add(P.box(0.38, 0.05, cd * 0.4, dark, a.noseX - 0.2, -cd / 2 + 0.03, 0));
@@ -103,6 +104,7 @@ export function createN11(ac) {
   const rudder = P.finAndRudder([[-0.57 * L, 0.08], [-0.575 * L, fh * 0.75], [-0.6 * L, fh + 0.04], [-0.64 * L, fh * 0.95], [-0.655 * L, fh * 0.5], [-0.65 * L, -0.12], [-0.62 * L, -0.15]], -0.565 * L, 0.035, dope, dope);
   group.add(rudder.rudder);
   controls.rudder = rudder.rudder;
+  const rudderCables = addRudderHorns(group, controls.rudder, COCKPITS.n11.rudderHorns, dark);
 
   // V-strut undercarriage on a single axle (S58), and a sprung tailskid.
   const hubY = a.contactY + a.wheelR;
@@ -125,5 +127,5 @@ export function createN11(ac) {
 
   const prop = P.propeller(ac.propeller.diameter, a.propX, P.lambert(0x6b4b2a), { hub: 0.12, chord: 0.15 });
   group.add(prop);
-  return { group, prop, controls, stations, drum };
+  return { group, prop, controls, stations, drum, rudderCables };
 }

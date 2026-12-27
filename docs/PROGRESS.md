@@ -8,7 +8,7 @@ Read this at the start of every session.
 
 ## Camel cockpit view: slim slotted wing, wider nose (D86), 27 Dec 2026
 
-**Done:** from the Camel's seat the upper wing is half as deep and half as thick, with an open slot above each gun; the nose is 5 % wider. Published 27 Dec 2026. The slots now show in the outside views too (D87), and the instrument board is cut off below its lowest dial to show the rudder pedals, with cables to horns on the rudder (D88): **left to do,** push to publish (needs the product owner's permission); the room server needs no update.
+**Done:** from the Camel's seat the upper wing is half as deep and half as thick, with an open slot above each gun; the nose is 5 % wider. Published 27 Dec 2026. The slots now show in the outside views too (D87), and the instrument board is cut off below its lowest dial to show the rudder pedals, with cables to horns on the rudder (D88), and so have the other five aircraft (D89): **left to do,** push to publish (needs the product owner's permission); the room server needs no update.
 
 **To test in the browser:** fly the Camel in the cockpit view, look ahead and up through the slots, and fire the guns. Look down and work the rudder: the pedals, tube and cables should move. From outside, check the slots and the rudder's horns and cables.
 

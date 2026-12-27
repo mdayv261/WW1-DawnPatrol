@@ -8,6 +8,8 @@ import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
 import { cockpitSpan, anchors, wingPlan, wingY, singleStrut, addSurfaces, addTailplane, addRudder, tailskid } from './layout.js';
+import { COCKPITS } from '../../aircraft/cockpits.js';
+import { addRudderHorns } from './rudderCables.js';
 
 const RED = 0xc4281c; // vermilion (NASM fabric from 425/17)
 const BLACK = 0x111111;
@@ -35,7 +37,7 @@ export function createDr1(ac) {
     { x: -0.49 * L, w: W * 0.28, h: D * 0.46, y: -0.005, p: 4 },
     { x: stern, w: 0.07, h: 0.36, y: 0.005 },
   ];
-  group.add(P.fuselageSplit(stations, cockpitSpan(ac), red, 10));
+  group.add(P.fuselageSplit(stations, cockpitSpan(ac), red, 10, COCKPITS.dr1.opening.halfWidth));
   group.add(P.cylinderX(v.cowlingDiameter / 2, v.cowlingDiameter / 2 * 0.98, 0.5, red, a.noseX - 0.25, 0.02));
   group.add(P.nose(P.box(0.5, 0.02, 0.34, dark, -0.05 * L, D / 2 - 0.005, 0))); // cockpit opening
 
@@ -57,6 +59,7 @@ export function createDr1(ac) {
   // edges, and a nearly round rudder (no fixed fin), part of which lies ahead of its hinge.
   addTailplane(group, controls.elevators, v.tailplane, wingMat);
   controls.rudder = addRudder(group, v.rudder, red);
+  const rudderCables = addRudderHorns(group, controls.rudder, COCKPITS.dr1.rudderHorns, dark);
 
   // Undercarriage: thin legs and the aerofoil axle.
   const hubY = a.contactY + a.wheelR;
@@ -83,5 +86,5 @@ export function createDr1(ac) {
 
   const prop = P.propeller(ac.propeller.diameter, a.propX, P.lambert(0x6b4b2a), { hub: 0.14, chord: 0.17 });
   group.add(prop);
-  return { group, prop, controls, stations };
+  return { group, prop, controls, stations, rudderCables };
 }

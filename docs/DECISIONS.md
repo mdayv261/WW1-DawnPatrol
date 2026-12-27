@@ -1011,3 +1011,10 @@ The propeller's turning angle is followed from the engine speed the flight model
 - **Outside** (`models/rudderCables.js`): a horn each side of the rudder, and a cable from each into the fuselage. The two ends are not drawn joined inside the closed rear fuselage, where nobody can see them.
 - **The fuselage ahead of the board is now open at the back** on this aircraft (`fuselageSplit`'s footwell), since it used to be closed off just behind the board.
 - Sizes and places are estimates, for looks only; no effect on flight or hit boxes.
+
+## D89. Rudder bars, cables and cut-off boards on the other five aircraft
+- **Product owner:** the Camel's treatment (D88) on the SPAD, Dr.I, Albatros, E.IV and Nieuport. Each has its own `panel.bottomY`, `rudderBar` and `rudderHorns` in `cockpits.js`, placed so that both pedals show under the board from that pilot's eye. The E.IV's and Nieuport's are the Albatros's and Camel's, moved with the rest of their cockpits.
+- **Cables stay clear of the tail** at full stick and rudder (tested). The Dr.I's run over its triangular tailplane and enter the fuselage ahead of it; the E.IV's horns are higher, because its whole tailplane tilts.
+- **Dr.I gun posts** used to end part-way down the board. With the board cut they would hang in front of the pedals, so they end at their cross bar, which now runs from wall to wall.
+- The board closing the footwell ahead takes its height from the fuselage, so it stays inside on every aircraft.
+- Sizes and places are estimates, for looks only; no effect on flight or hit boxes, and the room server needs no update.

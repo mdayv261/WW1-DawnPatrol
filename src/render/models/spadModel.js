@@ -7,6 +7,7 @@ import { Group } from 'three';
 import * as P from './parts.js';
 import * as M from './livery.js';
 import { cockpitSpan, cockpitStrutTwins, cockpitWing, anchors, wingPlan, wingY, strutBay, addSurfaces, tailskid } from './layout.js';
+import { addRudderHorns } from './rudderCables.js';
 import { COCKPITS } from '../../aircraft/cockpits.js';
 
 const GREEN = 0x56633a; // upper surfaces and body (Smithsonian: green and brown camouflage)
@@ -38,7 +39,7 @@ export function createSpad(ac) {
     { x: -0.49 * L, w: W * 0.3, h: D * 0.32, y: 0 },
     { x: a.tailEnd, w: 0.08, h: 0.2, y: 0.05 },
   ];
-  group.add(P.fuselageSplit(stations, cockpitSpan(ac), body, 10));
+  group.add(P.fuselageSplit(stations, cockpitSpan(ac), body, 10, COCKPITS.spad13.opening.halfWidth));
   group.add(P.box(0.06, cd * 0.85, cd * 0.7, metal, a.noseX - 0.01, 0, 0)); // radiator face
   group.add(P.cylinderX(0.12, 0.14, 0.1, metal, a.propX - 0.04, 0, 0, 10)); // propeller boss
   for (const s of [-1, 1]) group.add(P.box(0.5, 0.06, 0.06, metal, 0.18 * L, cd * 0.45, s * 0.2)); // exhaust pipes
@@ -77,6 +78,7 @@ export function createSpad(ac) {
   if (tailSurfaces.fin) group.add(tailSurfaces.fin);
   group.add(tailSurfaces.rudder);
   controls.rudder = tailSurfaces.rudder;
+  const rudderCables = addRudderHorns(group, controls.rudder, COCKPITS.spad13.rudderHorns, dark);
 
   const hubY = a.contactY + a.wheelR;
   for (const s of [-1, 1]) {
@@ -109,5 +111,5 @@ export function createSpad(ac) {
 
   const prop = P.propeller(ac.propeller.diameter, a.propX, P.lambert(0x6b4b2a), { hub: 0.14, chord: 0.18 });
   group.add(prop);
-  return { group, prop, controls, stations, upperWing };
+  return { group, prop, controls, stations, upperWing, rudderCables };
 }

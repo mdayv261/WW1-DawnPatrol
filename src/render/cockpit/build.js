@@ -8,7 +8,7 @@ import { gunMounts } from '../../weapons/mounts.js';
 import { wingPlan, cockpitSpan } from '../models/layout.js';
 import { fuselageAt } from '../models/parts.js';
 import { cockpitMaterials } from './materials.js';
-import { coaming, walls, frames, decking, gun, ringSight, windscreen, stick, throttle, deckHeight, scaleUV, rod, archHeight } from './parts.js';
+import { coaming, walls, frames, decking, gun, ringSight, windscreen, stick, throttle, deckHeight, fuselageTop, scaleUV, rod, archHeight } from './parts.js';
 import { gunPosts, gunRing, deckFittings, gunPad, rivets } from './fittings.js';
 import { gauge } from './gauges.js';
 import { rudderBar } from './rudderBar.js';
@@ -143,8 +143,10 @@ export function buildCockpit(aircraft, eye, stations, panel, strut = null) {
   group.add(lever.group);
   const pedals = well && rudderBar(well, c.floorY, m);
   if (pedals) {
-    const firewall = new Mesh(new BoxGeometry(0.01, 0.6, 2 * opening.halfWidth), m.black); // closes the footwell, below the decking
-    firewall.position.set(well.footwellTo, c.floorY + 0.3, 0);
+    // The board that closes the footwell ahead, up to just inside the fuselage's top at its corners.
+    const high = fuselageTop(stations, well.footwellTo, opening.halfWidth) - 0.01 - c.floorY;
+    const firewall = new Mesh(new BoxGeometry(0.01, high, 2 * opening.halfWidth), m.black);
+    firewall.position.set(well.footwellTo, c.floorY + high / 2, 0);
     group.add(pedals.group, firewall);
   }
 
